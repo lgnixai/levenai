@@ -6,6 +6,8 @@ import (
 	"math/rand"
 	"strconv"
 	"unsafe"
+
+	"github.com/google/uuid"
 )
 
 func GetStringIfEmpty(str string, defaultValue string) string {
@@ -94,4 +96,9 @@ func GetJsonString(data any) string {
 	}
 	b, _ := json.Marshal(data)
 	return string(b)
+}
+
+// GenerateUUID 生成UUID字符串
+func GenerateUUID() string {
+	return uuid.New().String()
 }

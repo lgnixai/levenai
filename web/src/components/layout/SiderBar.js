@@ -31,6 +31,7 @@ const routerMap = {
   pricing: '/pricing',
   task: '/console/task',
   playground: '/console/playground',
+  topic: '/console/topic',
   personal: '/console/personal',
 };
 
@@ -65,15 +66,7 @@ const SiderBar = ({ onNavigate = () => { } }) => {
         itemKey: 'log',
         to: '/log',
       },
-      {
-        text: t('绘图日志'),
-        itemKey: 'midjourney',
-        to: '/midjourney',
-        className:
-          localStorage.getItem('enable_drawing') === 'true'
-            ? ''
-            : 'tableHiddle',
-      },
+
       {
         text: t('任务日志'),
         itemKey: 'task',
@@ -144,10 +137,10 @@ const SiderBar = ({ onNavigate = () => { } }) => {
         to: '/playground',
       },
       {
-        text: t('聊天'),
-        itemKey: 'chat',
-        items: chatItems,
-      },
+        text: t('话题'),
+        itemKey: 'topic',
+        to: '/topic',
+      }
     ],
     [chatItems, t],
   );

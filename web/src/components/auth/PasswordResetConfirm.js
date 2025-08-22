@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { API, copy, showError, showNotice, getLogo, getSystemName } from '../../helpers';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Button, Card, Form, Typography, Banner } from '@douyinfe/semi-ui';
-import { IconMail, IconLock, IconCopy } from '@douyinfe/semi-icons';
+import { IconPhone, IconLock, IconCopy } from '@douyinfe/semi-icons';
 import { useTranslation } from 'react-i18next';
 
 const { Text, Title } = Typography;
@@ -10,11 +10,11 @@ const { Text, Title } = Typography;
 const PasswordResetConfirm = () => {
   const { t } = useTranslation();
   const [inputs, setInputs] = useState({
-    email: '',
+    phone: '',
     token: '',
   });
-  const { email, token } = inputs;
-  const isValidResetLink = email && token;
+  const { phone, token } = inputs;
+  const isValidResetLink = phone && token;
 
   const [loading, setLoading] = useState(false);
   const [disableButton, setDisableButton] = useState(false);
@@ -28,14 +28,14 @@ const PasswordResetConfirm = () => {
 
   useEffect(() => {
     let token = searchParams.get('token');
-    let email = searchParams.get('email');
+    let phone = searchParams.get('phone');
     setInputs({
       token: token || '',
-      email: email || '',
+      phone: phone || '',
     });
     if (formApi) {
       formApi.setValues({
-        email: email || '',
+        phone: phone || '',
         newPassword: newPassword || ''
       });
     }
@@ -55,14 +55,14 @@ const PasswordResetConfirm = () => {
   }, [disableButton, countdown]);
 
   async function handleSubmit(e) {
-    if (!email || !token) {
+    if (!phone || !token) {
       showError(t('无效的重置链接，请重新发起密码重置请求'));
       return;
     }
     setDisableButton(true);
     setLoading(true);
     const res = await API.post(`/api/user/reset`, {
-      email,
+      phone,
       token,
     });
     const { success, message } = res.data;
@@ -105,17 +105,17 @@ const PasswordResetConfirm = () => {
                 )}
                 <Form
                   getFormApi={(api) => setFormApi(api)}
-                  initValues={{ email: email || '', newPassword: newPassword || '' }}
+                  initValues={{ phone: phone || '', newPassword: newPassword || '' }}
                   className="space-y-4"
                 >
                   <Form.Input
-                    field="email"
-                    label={t('邮箱')}
-                    name="email"
+                    field="phone"
+                    label={t('手机号')}
+                    name="phone"
                     size="large"
                     disabled={true}
-                    prefix={<IconMail />}
-                    placeholder={email ? '' : t('等待获取邮箱信息...')}
+                    prefix={<IconPhone />}
+                    placeholder={phone ? '' : t('等待获取手机号信息...')}
                   />
 
                   {newPassword && (

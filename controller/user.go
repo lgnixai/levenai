@@ -20,7 +20,7 @@ import (
 )
 
 type LoginRequest struct {
-	Username string `json:"username"`
+	Phone    string `json:"phone"`
 	Password string `json:"password"`
 }
 
@@ -41,9 +41,9 @@ func Login(c *gin.Context) {
 		})
 		return
 	}
-	username := loginRequest.Username
+	phone := loginRequest.Phone
 	password := loginRequest.Password
-	if username == "" || password == "" {
+	if phone == "" || password == "" {
 		c.JSON(http.StatusOK, gin.H{
 			"message": "无效的参数",
 			"success": false,
@@ -51,7 +51,7 @@ func Login(c *gin.Context) {
 		return
 	}
 	user := model.User{
-		Username: username,
+		Phone:    phone,
 		Password: password,
 	}
 	err = user.ValidateAndFill()
@@ -70,6 +70,7 @@ func setupLogin(user *model.User, c *gin.Context) {
 	session := sessions.Default(c)
 	session.Set("id", user.Id)
 	session.Set("username", user.Username)
+	session.Set("phone", user.Phone)
 	session.Set("role", user.Role)
 	session.Set("status", user.Status)
 	session.Set("group", user.Group)
@@ -81,6 +82,37 @@ func setupLogin(user *model.User, c *gin.Context) {
 		})
 		return
 	}
+
+	// 自动生成access_token
+	if user.AccessToken == nil || *user.AccessToken == "" {
+		randI := common.GetRandomInt(4)
+		key, err := common.GenerateRandomKey(29 + randI)
+		if err != nil {
+			c.JSON(http.StatusOK, gin.H{
+				"message": "生成访问令牌失败",
+				"success": false,
+			})
+			common.SysError("failed to generate key: " + err.Error())
+			return
+		}
+		user.SetAccessToken(key)
+
+		// 检查token是否重复
+		if model.DB.Where("access_token = ?", user.AccessToken).First(user).RowsAffected != 0 {
+			c.JSON(http.StatusOK, gin.H{
+				"message": "请重试，系统生成的 UUID 竟然重复了！",
+				"success": false,
+			})
+			return
+		}
+
+		// 更新用户access_token
+		if err := user.Update(false); err != nil {
+			common.ApiError(c, err)
+			return
+		}
+	}
+
 	cleanUser := model.User{
 		Id:          user.Id,
 		Username:    user.Username,
@@ -88,6 +120,10 @@ func setupLogin(user *model.User, c *gin.Context) {
 		Role:        user.Role,
 		Status:      user.Status,
 		Group:       user.Group,
+		School:      user.School,
+		College:     user.College,
+		Phone:       user.Phone,
+		AccessToken: user.AccessToken, // 包含access_token
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"message": "",
@@ -160,7 +196,23 @@ func Register(c *gin.Context) {
 			return
 		}
 	}
-	exist, err := model.CheckUserExistOrDeleted(user.Username, user.Email)
+
+	// 手机号验证（必填）
+	if user.Phone == "" || user.PhoneVerificationCode == "" {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "请输入手机号和验证码",
+		})
+		return
+	}
+	if !common.VerifyCodeWithKey(user.Phone, user.PhoneVerificationCode, common.PhoneVerificationPurpose) {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "手机验证码错误或已过期",
+		})
+		return
+	}
+	exist, err := model.CheckUserExistOrDeleted(user.Phone)
 	if err != nil {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
@@ -172,21 +224,31 @@ func Register(c *gin.Context) {
 	if exist {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
-			"message": "用户名已存在，或已注销",
+			"message": "手机号已存在，或已注销",
 		})
 		return
 	}
 	affCode := user.AffCode // this code is the inviter's code, not the user's own code
 	inviterId, _ := model.GetUserIdByAffCode(affCode)
+
+	// 生成用户名（基于手机号）
+	username := "user_" + user.Phone[len(user.Phone)-4:] // 使用手机号后4位作为用户名后缀
+
 	cleanUser := model.User{
-		Username:    user.Username,
+		Username:    username,
 		Password:    user.Password,
-		DisplayName: user.Username,
+		DisplayName: user.DisplayName,
 		InviterId:   inviterId,
+		School:      user.School,
+		College:     user.College,
+		Phone:       user.Phone,
 	}
 	if common.EmailVerificationEnabled {
 		cleanUser.Email = user.Email
 	}
+	// 清理验证码字段，不保存到数据库
+	cleanUser.VerificationCode = ""
+	cleanUser.PhoneVerificationCode = ""
 	if err := cleanUser.Insert(inviterId); err != nil {
 		common.ApiError(c, err)
 		return
@@ -194,7 +256,7 @@ func Register(c *gin.Context) {
 
 	// 获取插入后的用户ID
 	var insertedUser model.User
-	if err := model.DB.Where("username = ?", cleanUser.Username).First(&insertedUser).Error; err != nil {
+	if err := model.DB.Where("phone = ?", cleanUser.Phone).First(&insertedUser).Error; err != nil {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
 			"message": "用户注册失败或用户ID获取失败",
@@ -215,7 +277,7 @@ func Register(c *gin.Context) {
 		// 生成默认令牌
 		token := model.Token{
 			UserId:             insertedUser.Id, // 使用插入后的用户ID
-			Name:               cleanUser.Username + "的初始令牌",
+			Name:               cleanUser.DisplayName + "的初始令牌",
 			Key:                key,
 			CreatedTime:        common.GetTimestamp(),
 			AccessedTime:       common.GetTimestamp(),
@@ -526,6 +588,9 @@ func UpdateSelf(c *gin.Context) {
 		Username:    user.Username,
 		Password:    user.Password,
 		DisplayName: user.DisplayName,
+		School:      user.School,
+		College:     user.College,
+		Phone:       user.Phone,
 	}
 	if user.Password == "$I_LOVE_U" {
 		user.Password = "" // rollback to what it should be
@@ -953,4 +1018,79 @@ func UpdateUserSetting(c *gin.Context) {
 		"success": true,
 		"message": "设置已更新",
 	})
+}
+
+func VerifyResetCode(c *gin.Context) {
+	var req struct {
+		Phone string `json:"phone"`
+		Token string `json:"token"`
+	}
+	_ = json.NewDecoder(c.Request.Body).Decode(&req)
+	if req.Phone == "" || req.Token == "" {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "无效的参数",
+		})
+		return
+	}
+	if !common.VerifyCodeWithKey(req.Phone, req.Token, common.PasswordResetPurpose) {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "重置验证码错误或已过期",
+		})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"success": true,
+		"message": "验证码验证成功",
+	})
+	return
+}
+
+func ResetPasswordWithNewPassword(c *gin.Context) {
+	var req struct {
+		Phone    string `json:"phone"`
+		Token    string `json:"token"`
+		Password string `json:"password"`
+	}
+	err := json.NewDecoder(c.Request.Body).Decode(&req)
+	if req.Phone == "" || req.Token == "" || req.Password == "" {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "无效的参数",
+		})
+		return
+	}
+	if len(req.Password) < 8 {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "密码长度不能少于8位",
+		})
+		return
+	}
+	if len(req.Password) > 20 {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "密码长度不能超过20位",
+		})
+		return
+	}
+	if !common.VerifyCodeWithKey(req.Phone, req.Token, common.PasswordResetPurpose) {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "重置验证码错误或已过期",
+		})
+		return
+	}
+	err = model.ResetUserPasswordByPhone(req.Phone, req.Password)
+	if err != nil {
+		common.ApiError(c, err)
+		return
+	}
+	common.DeleteKey(req.Phone, common.PasswordResetPurpose)
+	c.JSON(http.StatusOK, gin.H{
+		"success": true,
+		"message": "密码重置成功",
+	})
+	return
 }

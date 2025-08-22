@@ -1,0 +1,374 @@
+{
+	"info": {
+		"_postman_id": "chat-history-api-collection",
+		"name": "聊天历史API集合",
+		"description": "聊天历史管理相关API接口集合，包含聊天记录的CRUD操作、会话管理、统计查询等功能。",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "创建聊天记录",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"session_id\": \"session_001\",\n  \"message_id\": \"msg_001\",\n  \"role\": \"user\",\n  \"content\": \"你好，请介绍一下你自己\",\n  \"model\": \"gpt-3.5-turbo\",\n  \"tokens\": 15,\n  \"cost\": 0.0003,\n  \"channel_id\": 1,\n  \"status\": 1\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/chat_history",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history"]
+				},
+				"description": "创建新的聊天记录"
+			},
+			"response": []
+		},
+		{
+			"name": "获取聊天记录",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/1",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "1"]
+				},
+				"description": "根据ID获取单条聊天记录"
+			},
+			"response": []
+		},
+		{
+			"name": "更新聊天记录",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"content\": \"更新后的消息内容\",\n  \"status\": 1,\n  \"error_msg\": \"\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/1",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "1"]
+				},
+				"description": "更新聊天记录内容或状态"
+			},
+			"response": []
+		},
+		{
+			"name": "删除聊天记录",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/1",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "1"]
+				},
+				"description": "删除指定的聊天记录"
+			},
+			"response": []
+		},
+		{
+			"name": "获取用户聊天历史",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/user/history?page=1&page_size=20",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "user", "history"],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "page_size",
+							"value": "20"
+						}
+					]
+				},
+				"description": "获取用户的所有聊天历史记录，支持分页"
+			},
+			"response": []
+		},
+		{
+			"name": "获取会话历史",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/session/session_001?page=1&page_size=50",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "session", "session_001"],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "page_size",
+							"value": "50"
+						}
+					]
+				},
+				"description": "获取指定会话的所有聊天记录"
+			},
+			"response": []
+		},
+		{
+			"name": "获取用户会话列表",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/user/sessions?page=1&page_size=20",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "user", "sessions"],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "page_size",
+							"value": "20"
+						}
+					]
+				},
+				"description": "获取用户的所有会话列表，包含统计信息"
+			},
+			"response": []
+		},
+		{
+			"name": "删除会话",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/session/session_001",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "session", "session_001"]
+				},
+				"description": "删除指定的会话及其所有聊天记录"
+			},
+			"response": []
+		},
+		{
+			"name": "删除用户所有历史",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/user/all",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "user", "all"]
+				},
+				"description": "删除用户的所有聊天历史记录（危险操作）"
+			},
+			"response": []
+		},
+		{
+			"name": "获取用户统计",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/user/stats",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "user", "stats"]
+				},
+				"description": "获取用户的聊天统计信息"
+			},
+			"response": []
+		},
+		{
+			"name": "获取模型统计",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/user/model_stats",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "user", "model_stats"]
+				},
+				"description": "获取用户各模型的使用统计"
+			},
+			"response": []
+		},
+		{
+			"name": "搜索聊天历史",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/chat_history/search?keyword=Python&page=1&page_size=20",
+					"host": ["{{base_url}}"],
+					"path": ["api", "chat_history", "search"],
+					"query": [
+						{
+							"key": "keyword",
+							"value": "Python"
+						},
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "page_size",
+							"value": "20"
+						}
+					]
+				},
+				"description": "搜索聊天历史记录"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
+

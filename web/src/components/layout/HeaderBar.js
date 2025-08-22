@@ -106,27 +106,7 @@ const HeaderBar = ({ onMobileMenuToggle, drawerOpen }) => {
       text: t('控制台'),
       itemKey: 'console',
       to: '/console',
-    },
-    {
-      text: t('定价'),
-      itemKey: 'pricing',
-      to: '/pricing',
-    },
-    ...(docsLink
-      ? [
-        {
-          text: t('文档'),
-          itemKey: 'docs',
-          isExternal: true,
-          externalLink: docsLink,
-        },
-      ]
-      : []),
-    {
-      text: t('关于'),
-      itemKey: 'about',
-      to: '/about',
-    },
+    }
   ];
 
   async function logout() {

@@ -27,7 +27,7 @@ import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import TelegramLoginButton from 'react-telegram-login';
 
-import { IconGithubLogo, IconMail, IconLock } from '@douyinfe/semi-icons';
+import { IconGithubLogo, IconMail, IconLock, IconPhone } from '@douyinfe/semi-icons';
 import OIDCIcon from '../common/logo/OIDCIcon.js';
 import WeChatIcon from '../common/logo/WeChatIcon.js';
 import LinuxDoIcon from '../common/logo/LinuxDoIcon.js';
@@ -37,11 +37,11 @@ const LoginForm = () => {
   let navigate = useNavigate();
   const { t } = useTranslation();
   const [inputs, setInputs] = useState({
-    username: '',
+    phone: '',
     password: '',
     wechat_verification_code: '',
   });
-  const { username, password } = inputs;
+  const { phone, password } = inputs;
   const [searchParams, setSearchParams] = useSearchParams();
   const [submitted, setSubmitted] = useState(false);
   const [userState, userDispatch] = useContext(UserContext);
@@ -49,12 +49,12 @@ const LoginForm = () => {
   const [turnstileSiteKey, setTurnstileSiteKey] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [showWeChatLoginModal, setShowWeChatLoginModal] = useState(false);
-  const [showEmailLogin, setShowEmailLogin] = useState(false);
+  const [showPhoneLogin, setShowPhoneLogin] = useState(false);
   const [wechatLoading, setWechatLoading] = useState(false);
   const [githubLoading, setGithubLoading] = useState(false);
   const [oidcLoading, setOidcLoading] = useState(false);
   const [linuxdoLoading, setLinuxdoLoading] = useState(false);
-  const [emailLoginLoading, setEmailLoginLoading] = useState(false);
+  const [phoneLoginLoading, setPhoneLoginLoading] = useState(false);
   const [loginLoading, setLoginLoading] = useState(false);
   const [resetPasswordLoading, setResetPasswordLoading] = useState(false);
   const [otherLoginOptionsLoading, setOtherLoginOptionsLoading] = useState(false);
@@ -133,11 +133,11 @@ const LoginForm = () => {
     setSubmitted(true);
     setLoginLoading(true);
     try {
-      if (username && password) {
+      if (phone && password) {
         const res = await API.post(
           `/api/user/login?turnstile=${turnstileToken}`,
           {
-            username,
+            phone,
             password,
           },
         );
@@ -147,7 +147,7 @@ const LoginForm = () => {
           setUserData(data);
           updateAPI();
           showSuccess('登录成功！');
-          if (username === 'root' && password === '123456') {
+          if (phone === '13800138000' && password === '123456') {
             Modal.error({
               title: '您正在使用默认密码！',
               content: '请立刻修改默认密码！',
@@ -159,7 +159,7 @@ const LoginForm = () => {
           showError(message);
         }
       } else {
-        showError('请输入用户名和密码！');
+        showError('请输入手机号和密码！');
       }
     } catch (error) {
       showError('登录失败，请重试');
@@ -204,18 +204,15 @@ const LoginForm = () => {
     }
   };
 
-  // 包装的GitHub登录点击处理
   const handleGitHubClick = () => {
     setGithubLoading(true);
     try {
       onGitHubOAuthClicked(status.github_client_id);
     } finally {
-      // 由于重定向，这里不会执行到，但为了完整性添加
       setTimeout(() => setGithubLoading(false), 3000);
     }
   };
 
-  // 包装的OIDC登录点击处理
   const handleOIDCClick = () => {
     setOidcLoading(true);
     try {
@@ -224,41 +221,35 @@ const LoginForm = () => {
         status.oidc_client_id
       );
     } finally {
-      // 由于重定向，这里不会执行到，但为了完整性添加
       setTimeout(() => setOidcLoading(false), 3000);
     }
   };
 
-  // 包装的LinuxDO登录点击处理
   const handleLinuxDOClick = () => {
     setLinuxdoLoading(true);
     try {
       onLinuxDOOAuthClicked(status.linuxdo_client_id);
     } finally {
-      // 由于重定向，这里不会执行到，但为了完整性添加
       setTimeout(() => setLinuxdoLoading(false), 3000);
     }
   };
 
-  // 包装的邮箱登录选项点击处理
-  const handleEmailLoginClick = () => {
-    setEmailLoginLoading(true);
-    setShowEmailLogin(true);
-    setEmailLoginLoading(false);
+  const handlePhoneLoginClick = () => {
+    setPhoneLoginLoading(true);
+    setShowPhoneLogin(true);
+    setPhoneLoginLoading(false);
   };
 
-  // 包装的重置密码点击处理
+  const handleOtherLoginOptionsClick = () => {
+    setOtherLoginOptionsLoading(true);
+    setShowPhoneLogin(false);
+    setOtherLoginOptionsLoading(false);
+  };
+
   const handleResetPasswordClick = () => {
     setResetPasswordLoading(true);
     navigate('/reset');
     setResetPasswordLoading(false);
-  };
-
-  // 包装的其他登录选项点击处理
-  const handleOtherLoginOptionsClick = () => {
-    setOtherLoginOptionsLoading(true);
-    setShowEmailLogin(false);
-    setOtherLoginOptionsLoading(false);
   };
 
   const renderOAuthOptions = () => {
@@ -267,7 +258,7 @@ const LoginForm = () => {
         <div className="w-full max-w-md">
           <div className="flex items-center justify-center mb-6 gap-2">
             <img src={logo} alt="Logo" className="h-10 rounded-full" />
-            <Title heading={3} className='!text-gray-800'>{systemName}</Title>
+            <Title heading={3}>{systemName}</Title>
           </div>
 
           <Card className="shadow-xl border-0 !rounded-2xl overflow-hidden">
@@ -349,12 +340,12 @@ const LoginForm = () => {
                   theme="solid"
                   type="primary"
                   className="w-full h-12 flex items-center justify-center bg-black text-white !rounded-full hover:bg-gray-800 transition-colors"
-                  icon={<IconMail size="large" />}
+                  icon={<IconPhone size="large" />}
                   size="large"
-                  onClick={handleEmailLoginClick}
-                  loading={emailLoginLoading}
+                  onClick={handlePhoneLoginClick}
+                  loading={phoneLoginLoading}
                 >
-                  <span className="ml-3">{t('使用 邮箱或用户名 登录')}</span>
+                  <span className="ml-3">{t('使用 手机号 登录')}</span>
                 </Button>
               </div>
 
@@ -378,7 +369,7 @@ const LoginForm = () => {
     );
   };
 
-  const renderEmailLoginForm = () => {
+  const renderPhoneLoginForm = () => {
     return (
       <div className="flex flex-col items-center">
         <div className="w-full max-w-md">
@@ -394,13 +385,14 @@ const LoginForm = () => {
             <div className="px-2 py-8">
               <Form className="space-y-3">
                 <Form.Input
-                  field="username"
-                  label={t('用户名或邮箱')}
-                  placeholder={t('请输入您的用户名或邮箱地址')}
-                  name="username"
+                  field="phone"
+                  label={t('手机号')}
+                  placeholder={t('请输入您的手机号')}
+                  name="phone"
                   size="large"
-                  onChange={(value) => handleChange('username', value)}
-                  prefix={<IconMail />}
+                  onChange={(value) => handleChange('phone', value)}
+                  prefix={<IconPhone />}
+                  maxLength={11}
                 />
 
                 <Form.Input
@@ -524,8 +516,8 @@ const LoginForm = () => {
       <div className="blur-ball blur-ball-indigo" style={{ top: '-80px', right: '-80px', transform: 'none' }} />
       <div className="blur-ball blur-ball-teal" style={{ top: '50%', left: '-120px' }} />
       <div className="w-full max-w-sm mt-[64px]">
-        {showEmailLogin || !(status.github_oauth || status.oidc_enabled || status.wechat_login || status.linuxdo_oauth || status.telegram_oauth)
-          ? renderEmailLoginForm()
+        {showPhoneLogin || !(status.github_oauth || status.oidc_enabled || status.wechat_login || status.linuxdo_oauth || status.telegram_oauth)
+          ? renderPhoneLoginForm()
           : renderOAuthOptions()}
         {renderWeChatLoginModal()}
 

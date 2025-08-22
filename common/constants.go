@@ -11,7 +11,7 @@ import (
 
 var StartTime = time.Now().Unix() // unit: second
 var Version = "v0.0.0"            // this hard coding will be replaced automatically when building, no need to manually change
-var SystemName = "New API"
+var SystemName = "科研合伙人"
 var Footer = ""
 var Logo = ""
 var TopUpLink = ""
@@ -125,7 +125,7 @@ var GeminiSafetySetting string
 var CohereSafetySetting string
 
 const (
-	RequestIdKey = "X-Oneapi-Request-Id"
+	RequestIdKey = "X-Leven-Request-Id"
 )
 
 const (
@@ -163,7 +163,7 @@ var (
 	DownloadRateLimitNum            = 10
 	DownloadRateLimitDuration int64 = 60
 
-	CriticalRateLimitNum            = 20
+	CriticalRateLimitNum            = 100
 	CriticalRateLimitDuration int64 = 20 * 60
 )
 

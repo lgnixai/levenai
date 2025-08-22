@@ -1,0 +1,419 @@
+{
+	"info": {
+		"_postman_id": "user-api-collection",
+		"name": "用户管理API",
+		"description": "用户注册、登录、信息管理等API接口集合",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "用户注册",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"phone\": \"13800138000\",\n  \"phone_verification_code\": \"1111\",\n  \"password\": \"12345678\",\n  \"display_name\": \"测试用户\",\n  \"school\": \"测试大学\",\n  \"college\": \"计算机学院\",\n  \"aff_code\": \"\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/user/register?turnstile={{turnstile_token}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"register"
+					],
+					"query": [
+						{
+							"key": "turnstile",
+							"value": "{{turnstile_token}}"
+						}
+					]
+				},
+				"description": "用户注册接口，使用手机号注册"
+			},
+			"response": []
+		},
+		{
+			"name": "用户登录",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"phone\": \"13800138000\",\n  \"password\": \"12345678\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/user/login?turnstile={{turnstile_token}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"login"
+					],
+					"query": [
+						{
+							"key": "turnstile",
+							"value": "{{turnstile_token}}"
+						}
+					]
+				},
+				"description": "用户登录接口，使用手机号和密码登录"
+			},
+			"response": []
+		},
+		{
+			"name": "发送手机验证码",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/phone_verification?phone=13800138000&turnstile={{turnstile_token}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"phone_verification"
+					],
+					"query": [
+						{
+							"key": "phone",
+							"value": "13800138000"
+						},
+						{
+							"key": "turnstile",
+							"value": "{{turnstile_token}}"
+						}
+					]
+				},
+				"description": "发送手机验证码，用于注册或绑定手机号"
+			},
+			"response": []
+		},
+		{
+			"name": "发送密码重置验证码",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/reset_password?phone=13800138000&turnstile={{turnstile_token}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reset_password"
+					],
+					"query": [
+						{
+							"key": "phone",
+							"value": "13800138000"
+						},
+						{
+							"key": "turnstile",
+							"value": "{{turnstile_token}}"
+						}
+					]
+				},
+				"description": "发送密码重置验证码"
+			},
+			"response": []
+		},
+		{
+			"name": "重置密码",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"phone\": \"13800138000\",\n  \"token\": \"1111\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/user/reset",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"reset"
+					]
+				},
+				"description": "重置用户密码"
+			},
+			"response": []
+		},
+		{
+			"name": "获取用户信息",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/user/self",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"self"
+					]
+				},
+				"description": "获取当前登录用户的详细信息"
+			},
+			"response": []
+		},
+		{
+			"name": "更新用户信息",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"user_8000\",\n  \"display_name\": \"更新后的显示名称\",\n  \"school\": \"更新后的大学\",\n  \"college\": \"更新后的学院\",\n  \"phone\": \"13800138000\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/user/self",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"self"
+					]
+				},
+				"description": "更新当前用户的信息"
+			},
+			"response": []
+		},
+		{
+			"name": "修改密码",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"user_8000\",\n  \"original_password\": \"12345678\",\n  \"password\": \"87654321\",\n  \"display_name\": \"测试用户\",\n  \"school\": \"测试大学\",\n  \"college\": \"计算机学院\",\n  \"phone\": \"13800138000\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/user/self",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"self"
+					]
+				},
+				"description": "修改用户密码，需要提供原密码"
+			},
+			"response": []
+		},
+		{
+			"name": "生成访问令牌",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/user/token",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"token"
+					]
+				},
+				"description": "生成用户的访问令牌"
+			},
+			"response": []
+		},
+		{
+			"name": "获取邀请码",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/user/aff",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"aff"
+					]
+				},
+				"description": "获取用户的邀请码"
+			},
+			"response": []
+		},
+		{
+			"name": "用户登出",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/user/logout",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"logout"
+					]
+				},
+				"description": "用户登出，清除会话"
+			},
+			"response": []
+		},
+		{
+			"name": "删除用户账户",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}"
+					},
+					{
+						"key": "New-Api-User",
+						"value": "{{user_id}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/user/self",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"self"
+					]
+				},
+				"description": "删除当前用户的账户"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "turnstile_token",
+			"value": "test_token",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

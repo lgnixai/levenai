@@ -21,7 +21,7 @@ import {
 } from '@douyinfe/semi-ui';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
-import { IconGithubLogo, IconMail, IconUser, IconLock, IconKey } from '@douyinfe/semi-icons';
+import { IconGithubLogo, IconMail, IconUser, IconLock, IconKey, IconPhone } from '@douyinfe/semi-icons';
 import {
   onGitHubOAuthClicked,
   onLinuxDOOAuthClicked,
@@ -38,25 +38,27 @@ const RegisterForm = () => {
   let navigate = useNavigate();
   const { t } = useTranslation();
   const [inputs, setInputs] = useState({
-    username: '',
+    phone: '',
     password: '',
     password2: '',
-    email: '',
-    verification_code: '',
+    display_name: '',
+    school: '',
+    college: '',
+    phone_verification_code: '',
     wechat_verification_code: '',
   });
-  const { username, password, password2 } = inputs;
+  const { phone, password, password2, display_name, school, college } = inputs;
   const [userState, userDispatch] = useContext(UserContext);
   const [turnstileEnabled, setTurnstileEnabled] = useState(false);
   const [turnstileSiteKey, setTurnstileSiteKey] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [showWeChatLoginModal, setShowWeChatLoginModal] = useState(false);
-  const [showEmailRegister, setShowEmailRegister] = useState(false);
+  const [showPhoneRegister, setShowPhoneRegister] = useState(false);
   const [wechatLoading, setWechatLoading] = useState(false);
   const [githubLoading, setGithubLoading] = useState(false);
   const [oidcLoading, setOidcLoading] = useState(false);
   const [linuxdoLoading, setLinuxdoLoading] = useState(false);
-  const [emailRegisterLoading, setEmailRegisterLoading] = useState(false);
+  const [phoneRegisterLoading, setPhoneRegisterLoading] = useState(false);
   const [registerLoading, setRegisterLoading] = useState(false);
   const [verificationCodeLoading, setVerificationCodeLoading] = useState(false);
   const [otherRegisterOptionsLoading, setOtherRegisterOptionsLoading] = useState(false);
@@ -75,12 +77,7 @@ const RegisterForm = () => {
     return savedStatus ? JSON.parse(savedStatus) : {};
   });
 
-  const [showEmailVerification, setShowEmailVerification] = useState(() => {
-    return status.email_verification ?? false;
-  });
-
   useEffect(() => {
-    setShowEmailVerification(status.email_verification);
     if (status.turnstile_check) {
       setTurnstileEnabled(true);
       setTurnstileSiteKey(status.turnstile_site_key);
@@ -135,7 +132,15 @@ const RegisterForm = () => {
       showInfo('两次输入的密码不一致');
       return;
     }
-    if (username && password) {
+    if (!phone || phone.length !== 11) {
+      showInfo('请输入正确的11位手机号！');
+      return;
+    }
+    if (!inputs.phone_verification_code) {
+      showInfo('请输入手机验证码！');
+      return;
+    }
+    if (phone && password) {
       if (turnstileEnabled && turnstileToken === '') {
         showInfo('请稍后几秒重试，Turnstile 正在检查用户环境！');
         return;
@@ -166,7 +171,14 @@ const RegisterForm = () => {
   }
 
   const sendVerificationCode = async () => {
-    if (inputs.email === '') return;
+    if (inputs.phone === '') {
+      showInfo('请先输入手机号！');
+      return;
+    }
+    if (inputs.phone.length !== 11) {
+      showInfo('请输入正确的11位手机号！');
+      return;
+    }
     if (turnstileEnabled && turnstileToken === '') {
       showInfo('请稍后几秒重试，Turnstile 正在检查用户环境！');
       return;
@@ -174,11 +186,11 @@ const RegisterForm = () => {
     setVerificationCodeLoading(true);
     try {
       const res = await API.get(
-        `/api/verification?email=${inputs.email}&turnstile=${turnstileToken}`,
+        `/api/phone_verification?phone=${inputs.phone}&turnstile=${turnstileToken}`,
       );
       const { success, message } = res.data;
       if (success) {
-        showSuccess('验证码发送成功，请检查你的邮箱！');
+        showSuccess('验证码发送成功，请检查你的手机！');
       } else {
         showError(message);
       }
@@ -219,15 +231,15 @@ const RegisterForm = () => {
     }
   };
 
-  const handleEmailRegisterClick = () => {
-    setEmailRegisterLoading(true);
-    setShowEmailRegister(true);
-    setEmailRegisterLoading(false);
+  const handlePhoneRegisterClick = () => {
+    setPhoneRegisterLoading(true);
+    setShowPhoneRegister(true);
+    setPhoneRegisterLoading(false);
   };
 
   const handleOtherRegisterOptionsClick = () => {
     setOtherRegisterOptionsLoading(true);
-    setShowEmailRegister(false);
+    setShowPhoneRegister(false);
     setOtherRegisterOptionsLoading(false);
   };
 
@@ -354,12 +366,12 @@ const RegisterForm = () => {
                   theme="solid"
                   type="primary"
                   className="w-full h-12 flex items-center justify-center bg-black text-white !rounded-full hover:bg-gray-800 transition-colors"
-                  icon={<IconMail size="large" />}
+                  icon={<IconPhone size="large" />}
                   size="large"
-                  onClick={handleEmailRegisterClick}
-                  loading={emailRegisterLoading}
+                  onClick={handlePhoneRegisterClick}
+                  loading={phoneRegisterLoading}
                 >
-                  <span className="ml-3">{t('使用 用户名 注册')}</span>
+                  <span className="ml-3">{t('使用 手机号 注册')}</span>
                 </Button>
               </div>
 
@@ -373,7 +385,7 @@ const RegisterForm = () => {
     );
   };
 
-  const renderEmailRegisterForm = () => {
+  const renderPhoneRegisterForm = () => {
     return (
       <div className="flex flex-col items-center">
         <div className="w-full max-w-md">
@@ -389,12 +401,62 @@ const RegisterForm = () => {
             <div className="px-2 py-8">
               <Form className="space-y-3">
                 <Form.Input
-                  field="username"
-                  label={t('用户名')}
-                  placeholder={t('请输入用户名')}
-                  name="username"
+                  field="phone"
+                  label={t('手机号')}
+                  placeholder={t('请输入11位手机号')}
+                  name="phone"
                   size="large"
-                  onChange={(value) => handleChange('username', value)}
+                  onChange={(value) => handleChange('phone', value)}
+                  prefix={<IconPhone />}
+                  maxLength={11}
+                />
+
+                <Form.Input
+                  field="phone_verification_code"
+                  label={t('手机验证码')}
+                  placeholder={t('输入验证码')}
+                  name="phone_verification_code"
+                  size="large"
+                  onChange={(value) => handleChange('phone_verification_code', value)}
+                  prefix={<IconKey />}
+                  suffix={
+                    <Button
+                      onClick={sendVerificationCode}
+                      loading={verificationCodeLoading}
+                      size="small"
+                    >
+                      {t('获取验证码')}
+                    </Button>
+                  }
+                />
+
+                <Form.Input
+                  field="display_name"
+                  label={t('显示名称')}
+                  placeholder={t('请输入显示名称')}
+                  name="display_name"
+                  size="large"
+                  onChange={(value) => handleChange('display_name', value)}
+                  prefix={<IconUser />}
+                />
+
+                <Form.Input
+                  field="school"
+                  label={t('学校')}
+                  placeholder={t('请输入学校名称（可选）')}
+                  name="school"
+                  size="large"
+                  onChange={(value) => handleChange('school', value)}
+                  prefix={<IconUser />}
+                />
+
+                <Form.Input
+                  field="college"
+                  label={t('学院')}
+                  placeholder={t('请输入学院名称（可选）')}
+                  name="college"
+                  size="large"
+                  onChange={(value) => handleChange('college', value)}
                   prefix={<IconUser />}
                 />
 
@@ -419,39 +481,6 @@ const RegisterForm = () => {
                   onChange={(value) => handleChange('password2', value)}
                   prefix={<IconLock />}
                 />
-
-                {showEmailVerification && (
-                  <>
-                    <Form.Input
-                      field="email"
-                      label={t('邮箱')}
-                      placeholder={t('输入邮箱地址')}
-                      name="email"
-                      type="email"
-                      size="large"
-                      onChange={(value) => handleChange('email', value)}
-                      prefix={<IconMail />}
-                      suffix={
-                        <Button
-                          onClick={sendVerificationCode}
-                          loading={verificationCodeLoading}
-                          size="small"
-                        >
-                          {t('获取验证码')}
-                        </Button>
-                      }
-                    />
-                    <Form.Input
-                      field="verification_code"
-                      label={t('验证码')}
-                      placeholder={t('输入验证码')}
-                      name="verification_code"
-                      size="large"
-                      onChange={(value) => handleChange('verification_code', value)}
-                      prefix={<IconKey />}
-                    />
-                  </>
-                )}
 
                 <div className="space-y-2 pt-2">
                   <Button
@@ -541,8 +570,8 @@ const RegisterForm = () => {
       <div className="blur-ball blur-ball-indigo" style={{ top: '-80px', right: '-80px', transform: 'none' }} />
       <div className="blur-ball blur-ball-teal" style={{ top: '50%', left: '-120px' }} />
       <div className="w-full max-w-sm mt-[64px]">
-        {showEmailRegister || !(status.github_oauth || status.oidc_enabled || status.wechat_login || status.linuxdo_oauth || status.telegram_oauth)
-          ? renderEmailRegisterForm()
+        {showPhoneRegister || !(status.github_oauth || status.oidc_enabled || status.wechat_login || status.linuxdo_oauth || status.telegram_oauth)
+          ? renderPhoneRegisterForm()
           : renderOAuthOptions()}
         {renderWeChatLoginModal()}
 

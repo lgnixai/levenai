@@ -10,6 +10,7 @@ import (
 
 func SetApiRouter(router *gin.Engine) {
 	apiRouter := router.Group("/api")
+	apiRouter.Use(middleware.CORS())
 	apiRouter.Use(gzip.Gzip(gzip.DefaultCompression))
 	apiRouter.Use(middleware.GlobalAPIRateLimit())
 	{
@@ -25,8 +26,11 @@ func SetApiRouter(router *gin.Engine) {
 		apiRouter.GET("/home_page_content", controller.GetHomePageContent)
 		apiRouter.GET("/pricing", middleware.TryUserAuth(), controller.GetPricing)
 		apiRouter.GET("/verification", middleware.CriticalRateLimit(), middleware.TurnstileCheck(), controller.SendEmailVerification)
-		apiRouter.GET("/reset_password", middleware.CriticalRateLimit(), middleware.TurnstileCheck(), controller.SendPasswordResetEmail)
+		apiRouter.GET("/phone_verification", middleware.CriticalRateLimit(), middleware.TurnstileCheck(), controller.SendPhoneVerification)
+		apiRouter.GET("/reset_password", middleware.CriticalRateLimit(), middleware.TurnstileCheck(), controller.SendPasswordResetPhone)
 		apiRouter.POST("/user/reset", middleware.CriticalRateLimit(), controller.ResetPassword)
+		apiRouter.POST("/user/verify_reset_code", middleware.CriticalRateLimit(), controller.VerifyResetCode)
+		apiRouter.POST("/user/reset_password", middleware.CriticalRateLimit(), controller.ResetPasswordWithNewPassword)
 		apiRouter.GET("/oauth/github", middleware.CriticalRateLimit(), controller.GitHubOAuth)
 		apiRouter.GET("/oauth/oidc", middleware.CriticalRateLimit(), controller.OidcAuth)
 		apiRouter.GET("/oauth/linuxdo", middleware.CriticalRateLimit(), controller.LinuxdoOAuth)
@@ -66,6 +70,37 @@ func SetApiRouter(router *gin.Engine) {
 				selfRoute.POST("/stripe/amount", controller.RequestStripeAmount)
 				selfRoute.POST("/aff_transfer", controller.TransferAffQuota)
 				selfRoute.PUT("/setting", controller.UpdateUserSetting)
+			}
+
+			// 聊天会话相关路由
+			chatSessionRoute := apiRouter.Group("/chat_sessions")
+			chatSessionRoute.Use(middleware.UserAuth())
+			{
+				chatSessionRoute.POST("/", controller.CreateChatSession)               // 创建会话
+				chatSessionRoute.GET("/:session_id", controller.GetChatSession)        // 获取会话详情
+				chatSessionRoute.PUT("/:session_id", controller.UpdateChatSession)     // 更新会话
+				chatSessionRoute.DELETE("/:session_id", controller.DeleteChatSession)  // 删除会话
+				chatSessionRoute.GET("/user/sessions", controller.GetUserSessions)     // 获取用户会话列表
+				chatSessionRoute.GET("/user/stats", controller.GetUserSessionStats)    // 获取用户会话统计
+				chatSessionRoute.GET("/user/model_stats", controller.GetModelStats)    // 获取模型使用统计
+				chatSessionRoute.GET("/search", controller.SearchUserSessions)         // 搜索会话
+				chatSessionRoute.DELETE("/user/all", controller.DeleteUserAllSessions) // 删除用户所有会话
+			}
+
+			// 聊天消息相关路由
+			chatMessageRoute := apiRouter.Group("/chat_messages")
+			chatMessageRoute.Use(middleware.UserAuth())
+			{
+				chatMessageRoute.POST("/", controller.CreateChatMessage)                       // 创建消息
+				chatMessageRoute.GET("/:message_id", controller.GetChatMessage)                // 获取消息详情
+				chatMessageRoute.PUT("/:message_id", controller.UpdateChatMessage)             // 更新消息
+				chatMessageRoute.DELETE("/:message_id", controller.DeleteChatMessage)          // 删除消息
+				chatMessageRoute.GET("/session/:session_id", controller.GetSessionMessages)    // 获取会话消息列表
+				chatMessageRoute.GET("/user/messages", controller.GetUserMessages)             // 获取用户所有消息
+				chatMessageRoute.GET("/search", controller.SearchMessages)                     // 搜索消息
+				chatMessageRoute.GET("/session/:session_id/stats", controller.GetMessageStats) // 获取会话消息统计
+				chatMessageRoute.GET("/user/stats", controller.GetUserMessageStats)            // 获取用户消息统计
+				chatMessageRoute.GET("/user/errors", controller.GetErrorMessages)              // 获取错误消息
 			}
 
 			adminRoute := userRoute.Group("/")

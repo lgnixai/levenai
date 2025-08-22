@@ -1,0 +1,732 @@
+{
+	"info": {
+		"_postman_id": "chat-session-message-api-collection",
+		"name": "Chat Session & Message API Collection",
+		"description": "基于两表结构的聊天会话和消息管理API集合",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "会话管理API",
+			"item": [
+				{
+					"name": "创建会话",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"topic\": \"Python编程学习\",\n    \"model\": \"gpt-3.5-turbo\",\n    \"channel_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/chat_sessions/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_sessions",
+								""
+							]
+						},
+						"description": "创建新的聊天会话"
+					}
+				},
+				{
+					"name": "获取会话详情",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_sessions/{{session_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_sessions",
+								"{{session_id}}"
+							]
+						},
+						"description": "获取指定会话的详细信息"
+					}
+				},
+				{
+					"name": "更新会话",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"topic\": \"Python编程进阶学习\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/chat_sessions/{{session_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_sessions",
+								"{{session_id}}"
+							]
+						},
+						"description": "更新会话主题"
+					}
+				},
+				{
+					"name": "删除会话",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_sessions/{{session_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_sessions",
+								"{{session_id}}"
+							]
+						},
+						"description": "删除指定会话及其所有消息"
+					}
+				},
+				{
+					"name": "获取用户会话列表",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_sessions/user/sessions?page=1&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_sessions",
+								"user",
+								"sessions"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "获取当前用户的会话列表，支持分页"
+					}
+				},
+				{
+					"name": "获取用户会话统计",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_sessions/user/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_sessions",
+								"user",
+								"stats"
+							]
+						},
+						"description": "获取当前用户的会话统计信息"
+					}
+				},
+				{
+					"name": "获取模型使用统计",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_sessions/user/model_stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_sessions",
+								"user",
+								"model_stats"
+							]
+						},
+						"description": "获取当前用户的模型使用统计"
+					}
+				},
+				{
+					"name": "搜索会话",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_sessions/search?keyword=Python&page=1&size=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_sessions",
+								"search"
+							],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "Python"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						},
+						"description": "按关键词搜索会话"
+					}
+				},
+				{
+					"name": "删除用户所有会话",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_sessions/user/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_sessions",
+								"user",
+								"all"
+							]
+						},
+						"description": "删除当前用户的所有会话"
+					}
+				}
+			]
+		},
+		{
+			"name": "消息管理API",
+			"item": [
+				{
+					"name": "创建消息",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"session_id\": \"{{session_id}}\",\n    \"message_id\": \"{{message_id}}\",\n    \"role\": \"user\",\n    \"content\": \"你好，我想学习Python编程\",\n    \"tokens\": 15,\n    \"cost\": 0.0003,\n    \"status\": 1,\n    \"error_msg\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								""
+							]
+						},
+						"description": "创建新的聊天消息"
+					}
+				},
+				{
+					"name": "获取消息详情",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/{{message_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								"{{message_id}}"
+							]
+						},
+						"description": "获取指定消息的详细信息"
+					}
+				},
+				{
+					"name": "更新消息",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"你好，我想学习Python编程，请给我一些建议\",\n    \"tokens\": 20,\n    \"cost\": 0.0004,\n    \"status\": 1,\n    \"error_msg\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/{{message_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								"{{message_id}}"
+							]
+						},
+						"description": "更新消息内容"
+					}
+				},
+				{
+					"name": "删除消息",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/{{message_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								"{{message_id}}"
+							]
+						},
+						"description": "删除指定消息"
+					}
+				},
+				{
+					"name": "获取会话消息列表",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/session/{{session_id}}?page=1&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								"session",
+								"{{session_id}}"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "获取指定会话的所有消息，支持分页"
+					}
+				},
+				{
+					"name": "获取用户所有消息",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/user/messages?page=1&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								"user",
+								"messages"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "获取当前用户的所有消息，支持分页"
+					}
+				},
+				{
+					"name": "搜索消息",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/search?keyword=Python&page=1&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								"search"
+							],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "Python"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "按关键词搜索消息内容"
+					}
+				},
+				{
+					"name": "获取会话消息统计",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/session/{{session_id}}/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								"session",
+								"{{session_id}}",
+								"stats"
+							]
+						},
+						"description": "获取指定会话的消息统计信息"
+					}
+				},
+				{
+					"name": "获取用户消息统计",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/user/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								"user",
+								"stats"
+							]
+						},
+						"description": "获取当前用户的消息统计信息"
+					}
+				},
+				{
+					"name": "获取错误消息",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "New-Api-User",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/chat_messages/user/errors?page=1&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"chat_messages",
+								"user",
+								"errors"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "获取当前用户的错误消息列表"
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "your_access_token_here",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "session_id",
+			"value": "uuid-session-id",
+			"type": "string"
+		},
+		{
+			"key": "message_id",
+			"value": "uuid-message-id",
+			"type": "string"
+		}
+	]
+}
+

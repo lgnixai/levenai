@@ -228,75 +228,100 @@ func SendEmailVerification(c *gin.Context) {
 	return
 }
 
-func SendPasswordResetEmail(c *gin.Context) {
-	email := c.Query("email")
-	if err := common.Validate.Var(email, "required,email"); err != nil {
+func SendPasswordResetPhone(c *gin.Context) {
+	phone := c.Query("phone")
+	if err := common.Validate.Var(phone, "required,len=11"); err != nil {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
-			"message": "无效的参数",
+			"message": "无效的手机号格式",
 		})
 		return
 	}
-	if !model.IsEmailAlreadyTaken(email) {
+	if !model.IsPhoneAlreadyTaken(phone) {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
-			"message": "该邮箱地址未注册",
+			"message": "该手机号未注册",
 		})
 		return
 	}
-	code := common.GenerateVerificationCode(0)
-	common.RegisterVerificationCodeWithKey(email, code, common.PasswordResetPurpose)
-	link := fmt.Sprintf("%s/user/reset?email=%s&token=%s", setting.ServerAddress, email, code)
-	subject := fmt.Sprintf("%s密码重置", common.SystemName)
-	content := fmt.Sprintf("<p>您好，你正在进行%s密码重置。</p>"+
-		"<p>点击 <a href='%s'>此处</a> 进行密码重置。</p>"+
-		"<p>如果链接无法点击，请尝试点击下面的链接或将其复制到浏览器中打开：<br> %s </p>"+
-		"<p>重置链接 %d 分钟内有效，如果不是本人操作，请忽略。</p>", common.SystemName, link, link, common.VerificationValidMinutes)
-	err := common.SendEmail(subject, email, content)
-	if err != nil {
-		common.ApiError(c, err)
-		return
-	}
+	code := "1111" //common.GenerateVerificationCode(6)
+	common.RegisterVerificationCodeWithKey(phone, code, common.PasswordResetPurpose)
+
+	// 这里可以集成短信服务发送验证码
+	// 目前先返回验证码用于测试
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"message": "",
+		"data":    code, // 实际生产环境中应该移除这个字段
 	})
 	return
 }
 
 type PasswordResetRequest struct {
-	Email string `json:"email"`
+	Phone string `json:"phone"`
 	Token string `json:"token"`
 }
 
 func ResetPassword(c *gin.Context) {
 	var req PasswordResetRequest
 	err := json.NewDecoder(c.Request.Body).Decode(&req)
-	if req.Email == "" || req.Token == "" {
+	if req.Phone == "" || req.Token == "" {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
 			"message": "无效的参数",
 		})
 		return
 	}
-	if !common.VerifyCodeWithKey(req.Email, req.Token, common.PasswordResetPurpose) {
+	if !common.VerifyCodeWithKey(req.Phone, req.Token, common.PasswordResetPurpose) {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
-			"message": "重置链接非法或已过期",
+			"message": "重置验证码错误或已过期",
 		})
 		return
 	}
 	password := common.GenerateVerificationCode(12)
-	err = model.ResetUserPasswordByEmail(req.Email, password)
+	err = model.ResetUserPasswordByPhone(req.Phone, password)
 	if err != nil {
 		common.ApiError(c, err)
 		return
 	}
-	common.DeleteKey(req.Email, common.PasswordResetPurpose)
+	common.DeleteKey(req.Phone, common.PasswordResetPurpose)
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"message": "",
 		"data":    password,
+	})
+	return
+}
+
+func SendPhoneVerification(c *gin.Context) {
+	phone := c.Query("phone")
+	if err := common.Validate.Var(phone, "required,len=11"); err != nil {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "无效的手机号格式",
+		})
+		return
+	}
+
+	// 检查手机号是否已被占用（注册时）
+	if model.IsPhoneAlreadyTaken(phone) {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": "手机号已被占用",
+		})
+		return
+	}
+
+	code := "1111" //common.GenerateVerificationCode(6)
+	common.RegisterVerificationCodeWithKey(phone, code, common.PhoneVerificationPurpose)
+
+	// 这里可以集成短信服务发送验证码
+	// 目前先返回验证码用于测试
+	c.JSON(http.StatusOK, gin.H{
+		"success": true,
+		"message": "",
+		"data":    code, // 实际生产环境中应该移除这个字段
 	})
 	return
 }

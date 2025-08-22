@@ -25,7 +25,7 @@ func validUserInfo(username string, role int) bool {
 
 func authHelper(c *gin.Context, minRole int) {
 	session := sessions.Default(c)
-	username := session.Get("username")
+	username := session.Get("phone")
 	role := session.Get("role")
 	id := session.Get("id")
 	status := session.Get("status")
@@ -66,12 +66,12 @@ func authHelper(c *gin.Context, minRole int) {
 			return
 		}
 	}
-	// get header New-Api-User
-	apiUserIdStr := c.Request.Header.Get("New-Api-User")
+	// get header UserID
+	apiUserIdStr := c.Request.Header.Get("UserID")
 	if apiUserIdStr == "" {
 		c.JSON(http.StatusUnauthorized, gin.H{
 			"success": false,
-			"message": "无权进行此操作，未提供 New-Api-User",
+			"message": "无权进行此操作，未提供 UserID",
 		})
 		c.Abort()
 		return
@@ -80,7 +80,7 @@ func authHelper(c *gin.Context, minRole int) {
 	if err != nil {
 		c.JSON(http.StatusUnauthorized, gin.H{
 			"success": false,
-			"message": "无权进行此操作，New-Api-User 格式错误",
+			"message": "无权进行此操作，UserID 格式错误",
 		})
 		c.Abort()
 		return
@@ -89,7 +89,7 @@ func authHelper(c *gin.Context, minRole int) {
 	if id != apiUserId {
 		c.JSON(http.StatusUnauthorized, gin.H{
 			"success": false,
-			"message": "无权进行此操作，New-Api-User 与登录用户不匹配",
+			"message": "无权进行此操作，UserID 与登录用户不匹配",
 		})
 		c.Abort()
 		return
