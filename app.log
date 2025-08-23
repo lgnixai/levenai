@@ -470,3 +470,460 @@
 [0m[33m[2.784ms] [34;1m[rows:1][0m UPDATE `users` SET `id`=4,`username`="admin",`display_name`="Root User",`role`=100,`status`=1,`access_token`="kxLe6zQUA9Axp+b8eS0iYQAsOK9JjXTA",`quota`=100000000,`group`="default",`phone`="13800138000" WHERE `users`.`deleted_at` IS NULL AND `id` = 4
 [SYS] 2025/08/23 - 23:32:44 | Redis HSET: key=user:4, obj=&{Id:4 Group:default Email: Quota:100000000 Status:1 Username:admin Setting:}, expiration=1m0s 
 [GIN] 2025/08/23 - 23:32:44 | 20250823233244852454000h8TWnB63 | 200 |     14.0515ms |             ::1 |    POST /api/user/login
+[SYS] 2025/08/23 - 23:32:51 | 任务进度轮询开始 
+
+2025/08/23 23:32:51 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.170ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:32:51 | 任务进度轮询完成 
+
+2025/08/23 23:32:51 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.540ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[SYS] 2025/08/23 - 23:33:06 | 任务进度轮询开始 
+
+2025/08/23 23:33:06 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.500ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:33:06 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.423ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:33:06 | 任务进度轮询完成 
+[SYS] 2025/08/23 - 23:33:21 | syncing options from database 
+[SYS] 2025/08/23 - 23:33:21 | syncing channels from database 
+
+2025/08/23 23:33:21 [32m/Users/leven/space/lginxai/new-api/model/option.go:22
+[0m[33m[1.930ms] [34;1m[rows:2][0m SELECT * FROM `options`
+
+2025/08/23 23:33:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:27
+[0m[33m[2.465ms] [34;1m[rows:0][0m SELECT * FROM `channels`
+
+2025/08/23 23:33:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:32
+[0m[33m[0.044ms] [34;1m[rows:0][0m SELECT * FROM `abilities`
+[SYS] 2025/08/23 - 23:33:21 | channels synced from database 
+[SYS] 2025/08/23 - 23:33:21 | 任务进度轮询开始 
+
+2025/08/23 23:33:21 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.303ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:33:21 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.221ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:33:21 | 任务进度轮询完成 
+[SYS] 2025/08/23 - 23:33:36 | 任务进度轮询开始 
+
+2025/08/23 23:33:36 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[1.225ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:33:36 | 任务进度轮询完成 
+
+2025/08/23 23:33:36 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[2.268ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[SYS] 2025/08/23 - 23:33:51 | 任务进度轮询开始 
+
+2025/08/23 23:33:51 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.254ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:33:51 | 任务进度轮询完成 
+
+2025/08/23 23:33:51 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.433ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[GIN] 2025/08/23 - 23:33:58 | 20250823233358159697000D05gwnhX | 200 |    2.176834ms |             ::1 |     GET /api/status
+[SYS] 2025/08/23 - 23:34:06 | 任务进度轮询开始 
+
+2025/08/23 23:34:06 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.416ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:34:06 | 任务进度轮询完成 
+
+2025/08/23 23:34:06 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.601ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[SYS] 2025/08/23 - 23:34:21 | syncing options from database 
+[SYS] 2025/08/23 - 23:34:21 | syncing channels from database 
+
+2025/08/23 23:34:21 [32m/Users/leven/space/lginxai/new-api/model/option.go:22
+[0m[33m[1.734ms] [34;1m[rows:2][0m SELECT * FROM `options`
+
+2025/08/23 23:34:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:27
+[0m[33m[2.196ms] [34;1m[rows:0][0m SELECT * FROM `channels`
+
+2025/08/23 23:34:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:32
+[0m[33m[0.037ms] [34;1m[rows:0][0m SELECT * FROM `abilities`
+[SYS] 2025/08/23 - 23:34:21 | channels synced from database 
+[SYS] 2025/08/23 - 23:34:21 | 任务进度轮询开始 
+
+2025/08/23 23:34:21 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.124ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:34:21 | 任务进度轮询完成 
+
+2025/08/23 23:34:21 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.230ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[SYS] 2025/08/23 - 23:34:36 | 任务进度轮询开始 
+
+2025/08/23 23:34:36 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[1.261ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:34:36 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[1.151ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:34:36 | 任务进度轮询完成 
+[GIN] 2025/08/23 - 23:34:37 | 202508232334375435750004Tz9IFGB | 200 |    1.544959ms |             ::1 |     GET /api/status
+
+2025/08/23 23:34:40 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.226ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE phone = "13800138000"
+[GIN] 2025/08/23 - 23:34:40 | 202508232334404361820002wOFGv4p | 200 |     798.041µs |             ::1 |     GET /api/phone_verification?phone=13800138000&purpose=login
+
+2025/08/23 23:34:42 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.452ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "17629726688"
+[GIN] 2025/08/23 - 23:34:42 | 20250823233442501573000WS5i9oXq | 200 |    1.628041ms |             ::1 |     GET /api/phone_verification?phone=17629726688&purpose=login&turnstile=
+
+2025/08/23 23:34:44 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.207ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE phone = "13800138001"
+[GIN] 2025/08/23 - 23:34:44 | 20250823233444240440000Fx38NgoK | 200 |       776.5µs |             ::1 |     GET /api/phone_verification?phone=13800138001
+
+2025/08/23 23:34:48 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.175ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "13800138002"
+[GIN] 2025/08/23 - 23:34:48 | 20250823233448463419000aKZOafa7 | 200 |      739.75µs |             ::1 |     GET /api/phone_verification?phone=13800138002
+[SYS] 2025/08/23 - 23:34:51 | 任务进度轮询开始 
+
+2025/08/23 23:34:51 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.232ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:34:51 | 任务进度轮询完成 
+
+2025/08/23 23:34:51 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[1.430ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:34:51 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.168ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "13800138002"
+[GIN] 2025/08/23 - 23:34:51 | 20250823233451621204000TMRZPMHz | 200 |     696.291µs |             ::1 |     GET /api/phone_verification?phone=13800138002
+
+2025/08/23 23:34:52 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.364ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE phone = "17629721122"
+[GIN] 2025/08/23 - 23:34:52 | 20250823233452287068000biJUhu3g | 200 |    1.495792ms |             ::1 |     GET /api/phone_verification?phone=17629721122&purpose=login&turnstile=
+
+2025/08/23 23:34:55 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.166ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "13800138002"
+[GIN] 2025/08/23 - 23:34:55 | 2025082323345568425000tZHddO2U | 200 |     784.542µs |             ::1 |     GET /api/phone_verification?phone=13800138002
+
+2025/08/23 23:34:55 [32m/Users/leven/space/lginxai/new-api/model/user.go:396
+[0m[33m[0.602ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE phone = "17629721122" AND `users`.`deleted_at` IS NULL ORDER BY `users`.`id` LIMIT 1
+
+2025/08/23 23:34:55 [31;1m/Users/leven/space/lginxai/new-api/controller/user.go:94 [35;1mrecord not found
+[0m[33m[0.221ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE access_token = "fmgaJgr1Brar/imRA38uEY84zmMuINwg" AND `users`.`deleted_at` IS NULL AND `users`.`id` = 3 ORDER BY `users`.`id` LIMIT 1
+
+2025/08/23 23:34:55 [32m/Users/leven/space/lginxai/new-api/model/user.go:334
+[0m[33m[0.180ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE `users`.`id` = 3 AND `users`.`deleted_at` IS NULL AND `users`.`id` = 3 ORDER BY `users`.`id` LIMIT 1
+
+2025/08/23 23:34:55 [32m/Users/leven/space/lginxai/new-api/model/user.go:335
+[0m[33m[4.425ms] [34;1m[rows:1][0m UPDATE `users` SET `id`=3,`username`="user_1122",`display_name`="李四一",`role`=1,`status`=1,`access_token`="fmgaJgr1Brar/imRA38uEY84zmMuINwg",`group`="default",`aff_code`="EjvK",`school`="清华大学",`college`="机电学院",`phone`="17629721122" WHERE `users`.`deleted_at` IS NULL AND `id` = 3
+[SYS] 2025/08/23 - 23:34:55 | Redis HSET: key=user:3, obj=&{Id:3 Group:default Email: Quota:0 Status:1 Username:user_1122 Setting:}, expiration=1m0s 
+[GIN] 2025/08/23 - 23:34:55 | 20250823233455669371000g2RzaEQt | 200 |    7.662125ms |             ::1 |    POST /api/user/login?turnstile=
+
+2025/08/23 23:34:55 [32m/Users/leven/space/lginxai/new-api/model/user.go:229
+[0m[33m[0.245ms] [34;1m[rows:1][0m SELECT `users`.`id`,`users`.`username`,`users`.`display_name`,`users`.`role`,`users`.`status`,`users`.`email`,`users`.`github_id`,`users`.`oidc_id`,`users`.`wechat_id`,`users`.`telegram_id`,`users`.`access_token`,`users`.`quota`,`users`.`used_quota`,`users`.`request_count`,`users`.`group`,`users`.`aff_code`,`users`.`aff_count`,`users`.`aff_quota`,`users`.`aff_history`,`users`.`inviter_id`,`users`.`deleted_at`,`users`.`linux_do_id`,`users`.`setting`,`users`.`remark`,`users`.`stripe_customer`,`users`.`school`,`users`.`college`,`users`.`phone` FROM `users` WHERE id = 3 AND `users`.`deleted_at` IS NULL AND `users`.`id` = 3 ORDER BY `users`.`id` LIMIT 1
+[GIN] 2025/08/23 - 23:34:55 | 20250823233455943730000vrHtdTft | 200 |     867.583µs |             ::1 |     GET /api/user/self
+
+2025/08/23 23:34:56 [32m/Users/leven/space/lginxai/new-api/model/usedata.go:119
+[0m[33m[0.802ms] [34;1m[rows:0][0m SELECT * FROM `quota_data` WHERE user_id = 3 and created_at >= 1755876895 and created_at <= 1755966895
+[GIN] 2025/08/23 - 23:34:56 | 202508232334564078000PeWbDOgZ | 200 |    1.664125ms |             ::1 |     GET /api/data/self?start_timestamp=1755876895&end_timestamp=1755966895&default_time=hour
+[GIN] 2025/08/23 - 23:34:56 | 2025082323345659664000xklitwrh | 200 |     505.083µs |             ::1 |     GET /api/uptime/status
+[GIN] 2025/08/23 - 23:34:58 | 20250823233458568532000LXrEJIhP | 200 |     658.583µs |             ::1 |     GET /api/user/logout
+
+2025/08/23 23:34:59 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.183ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "13800138002"
+[GIN] 2025/08/23 - 23:34:59 | 20250823233459448284000yetkkAzV | 200 |      776.75µs |             ::1 |     GET /api/phone_verification?phone=13800138002&purpose=login
+
+2025/08/23 23:35:05 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.303ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "17629721133"
+[GIN] 2025/08/23 - 23:35:05 | 202508232335052495000FoHXgGLB | 200 |    2.262583ms |             ::1 |     GET /api/phone_verification?phone=17629721133&turnstile=
+[SYS] 2025/08/23 - 23:35:06 | 任务进度轮询开始 
+
+2025/08/23 23:35:06 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.275ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:35:06 | 任务进度轮询完成 
+
+2025/08/23 23:35:06 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.106ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[GIN] 2025/08/23 - 23:35:10 | 20250823233510894979000A3ULhjDO | 200 |    3.068709ms |             ::1 |     GET /api/status
+[SYS] 2025/08/23 - 23:35:21 | syncing options from database 
+[SYS] 2025/08/23 - 23:35:21 | syncing channels from database 
+
+2025/08/23 23:35:21 [32m/Users/leven/space/lginxai/new-api/model/option.go:22
+[0m[33m[1.305ms] [34;1m[rows:2][0m SELECT * FROM `options`
+
+2025/08/23 23:35:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:27
+[0m[33m[2.388ms] [34;1m[rows:0][0m SELECT * FROM `channels`
+
+2025/08/23 23:35:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:32
+[0m[33m[0.076ms] [34;1m[rows:0][0m SELECT * FROM `abilities`
+[SYS] 2025/08/23 - 23:35:21 | channels synced from database 
+[SYS] 2025/08/23 - 23:35:21 | 任务进度轮询开始 
+
+2025/08/23 23:35:21 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.108ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:35:21 | 任务进度轮询完成 
+
+2025/08/23 23:35:21 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.402ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:35:23 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.509ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "17629721133"
+[GIN] 2025/08/23 - 23:35:23 | 20250823233523289182000dJbB9Gr0 | 200 |     5.42625ms |             ::1 |     GET /api/phone_verification?phone=17629721133&turnstile=
+[GIN] 2025/08/23 - 23:35:28 | 202508232335288253300006tA2QZuR | 200 |    2.371166ms |             ::1 |     GET /api/status
+[SYS] 2025/08/23 - 23:35:36 | 任务进度轮询开始 
+
+2025/08/23 23:35:36 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.850ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:35:36 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.647ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:35:36 | 任务进度轮询完成 
+
+2025/08/23 23:35:40 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.448ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "17629721133"
+[GIN] 2025/08/23 - 23:35:40 | 202508232335402042660005aht1KOv | 200 |    1.347166ms |             ::1 |     GET /api/phone_verification?phone=17629721133&turnstile=
+[SYS] 2025/08/23 - 23:35:51 | 任务进度轮询开始 
+
+2025/08/23 23:35:51 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.373ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:35:51 | 任务进度轮询完成 
+
+2025/08/23 23:35:51 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.527ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[SYS] 2025/08/23 - 23:36:06 | 任务进度轮询开始 
+
+2025/08/23 23:36:06 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.449ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:36:06 | 任务进度轮询完成 
+
+2025/08/23 23:36:06 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.756ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[SYS] 2025/08/23 - 23:36:21 | syncing options from database 
+[SYS] 2025/08/23 - 23:36:21 | syncing channels from database 
+
+2025/08/23 23:36:21 [32m/Users/leven/space/lginxai/new-api/model/option.go:22
+[0m[33m[3.945ms] [34;1m[rows:2][0m SELECT * FROM `options`
+
+2025/08/23 23:36:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:27
+[0m[33m[2.090ms] [34;1m[rows:0][0m SELECT * FROM `channels`
+
+2025/08/23 23:36:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:32
+[0m[33m[0.097ms] [34;1m[rows:0][0m SELECT * FROM `abilities`
+[SYS] 2025/08/23 - 23:36:21 | channels synced from database 
+[SYS] 2025/08/23 - 23:36:21 | 任务进度轮询开始 
+
+2025/08/23 23:36:21 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.402ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:36:21 | 任务进度轮询完成 
+
+2025/08/23 23:36:21 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.639ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[SYS] 2025/08/23 - 23:36:36 | 任务进度轮询开始 
+
+2025/08/23 23:36:36 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[2.700ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:36:36 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[1.569ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:36:36 | 任务进度轮询完成 
+[SYS] 2025/08/23 - 23:36:51 | 任务进度轮询开始 
+
+2025/08/23 23:36:51 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.518ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:36:51 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.153ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:36:51 | 任务进度轮询完成 
+[SYS] 2025/08/23 - 23:37:06 | 任务进度轮询开始 
+
+2025/08/23 23:37:06 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.471ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:37:06 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.342ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:37:06 | 任务进度轮询完成 
+[GIN] 2025/08/23 - 23:37:15 | 20250823233715808772000gFi9thB7 | 200 |    1.800167ms |             ::1 |     GET /api/status
+[SYS] 2025/08/23 - 23:37:21 | 正在更新数据看板数据... 
+[SYS] 2025/08/23 - 23:37:21 | 保存数据看板数据成功，共保存0条数据 
+[SYS] 2025/08/23 - 23:37:21 | syncing options from database 
+[SYS] 2025/08/23 - 23:37:21 | syncing channels from database 
+
+2025/08/23 23:37:21 [32m/Users/leven/space/lginxai/new-api/model/option.go:22
+[0m[33m[1.306ms] [34;1m[rows:2][0m SELECT * FROM `options`
+
+2025/08/23 23:37:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:27
+[0m[33m[2.529ms] [34;1m[rows:0][0m SELECT * FROM `channels`
+
+2025/08/23 23:37:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:32
+[0m[33m[0.056ms] [34;1m[rows:0][0m SELECT * FROM `abilities`
+[SYS] 2025/08/23 - 23:37:21 | channels synced from database 
+[SYS] 2025/08/23 - 23:37:21 | 任务进度轮询开始 
+
+2025/08/23 23:37:21 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.130ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:37:21 | 任务进度轮询完成 
+
+2025/08/23 23:37:21 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.358ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[SYS] 2025/08/23 - 23:37:36 | 任务进度轮询开始 
+
+2025/08/23 23:37:36 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.272ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:37:36 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.196ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:37:36 | 任务进度轮询完成 
+[SYS] 2025/08/23 - 23:37:51 | 任务进度轮询开始 
+
+2025/08/23 23:37:51 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.442ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:37:51 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.448ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:37:51 | 任务进度轮询完成 
+[GIN] 2025/08/23 - 23:37:56 | 20250823233756347548000SwKfm7TK | 200 |    10.51425ms |             ::1 |     GET /api/status
+
+2025/08/23 23:37:59 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[5.733ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "17629721133"
+[GIN] 2025/08/23 - 23:37:59 | 20250823233759322811000xxxf8UPi | 200 |      11.789ms |             ::1 |     GET /api/phone_verification?phone=17629721133&purpose=register&turnstile=
+[SYS] 2025/08/23 - 23:38:06 | 任务进度轮询开始 
+
+2025/08/23 23:38:06 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.564ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:38:06 | 任务进度轮询完成 
+
+2025/08/23 23:38:06 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[1.839ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:38:09 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.228ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "13800138002"
+[GIN] 2025/08/23 - 23:38:09 | 20250823233809720829000d4IxYoj2 | 200 |      975.25µs |             ::1 |     GET /api/phone_verification?phone=13800138002&purpose=register
+
+2025/08/23 23:38:14 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.271ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE phone = "13800138000"
+[GIN] 2025/08/23 - 23:38:14 | 20250823233814685238000ZjZw4b20 | 200 |    4.006583ms |             ::1 |     GET /api/phone_verification?phone=13800138000&purpose=register
+
+2025/08/23 23:38:15 [31;1m/Users/leven/space/lginxai/new-api/model/user.go:100 [35;1mrecord not found
+[0m[33m[0.270ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE phone = "17629721133" ORDER BY `users`.`id` LIMIT 1
+
+2025/08/23 23:38:15 [32m/Users/leven/space/lginxai/new-api/model/user.go:311
+[0m[33m[1.460ms] [34;1m[rows:1][0m INSERT INTO `users` (`username`,`display_name`,`role`,`status`,`email`,`github_id`,`oidc_id`,`wechat_id`,`telegram_id`,`access_token`,`quota`,`used_quota`,`request_count`,`group`,`aff_code`,`aff_count`,`aff_quota`,`aff_history`,`inviter_id`,`deleted_at`,`linux_do_id`,`setting`,`remark`,`stripe_customer`,`school`,`college`,`phone`) VALUES ("user_1133","李四二",1,1,"","","","","",NULL,0,0,0,"default","EBlv",0,0,0,0,NULL,"","","","","清华大学","机电学院","17629721133") RETURNING `id`
+
+2025/08/23 23:38:15 [32m/Users/leven/space/lginxai/new-api/controller/user.go:244
+[0m[33m[0.325ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE phone = "17629721133" AND `users`.`deleted_at` IS NULL ORDER BY `users`.`id` LIMIT 1
+[GIN] 2025/08/23 - 23:38:15 | 20250823233815940341000HGF9TdOS | 200 |    3.500958ms |             ::1 |    POST /api/user/register?turnstile=
+
+2025/08/23 23:38:19 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.190ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE phone = "13800138000"
+[GIN] 2025/08/23 - 23:38:19 | 202508232338197718040007VCHbWmD | 200 |     800.833µs |             ::1 |     GET /api/phone_verification?phone=13800138000&purpose=login
+[SYS] 2025/08/23 - 23:38:21 | syncing options from database 
+[SYS] 2025/08/23 - 23:38:21 | syncing channels from database 
+
+2025/08/23 23:38:21 [32m/Users/leven/space/lginxai/new-api/model/option.go:22
+[0m[33m[1.214ms] [34;1m[rows:2][0m SELECT * FROM `options`
+
+2025/08/23 23:38:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:27
+[0m[33m[1.264ms] [34;1m[rows:0][0m SELECT * FROM `channels`
+
+2025/08/23 23:38:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:32
+[0m[33m[0.128ms] [34;1m[rows:0][0m SELECT * FROM `abilities`
+[SYS] 2025/08/23 - 23:38:21 | channels synced from database 
+
+2025/08/23 23:38:21 [32m/Users/leven/space/lginxai/new-api/model/user.go:482
+[0m[33m[0.339ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE phone = "17629721133"
+[GIN] 2025/08/23 - 23:38:21 | 202508232338212205690008lCkcus4 | 200 |    8.356791ms |             ::1 |     GET /api/phone_verification?phone=17629721133&purpose=login&turnstile=
+[SYS] 2025/08/23 - 23:38:21 | 任务进度轮询开始 
+
+2025/08/23 23:38:21 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.153ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:38:21 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.621ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:38:21 | 任务进度轮询完成 
+
+2025/08/23 23:38:23 [32m/Users/leven/space/lginxai/new-api/model/user.go:396
+[0m[33m[0.322ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE phone = "17629721133" AND `users`.`deleted_at` IS NULL ORDER BY `users`.`id` LIMIT 1
+
+2025/08/23 23:38:23 [31;1m/Users/leven/space/lginxai/new-api/controller/user.go:94 [35;1mrecord not found
+[0m[33m[0.136ms] [34;1m[rows:0][0m SELECT * FROM `users` WHERE access_token = "BcE7eZPHEdQP0+ouzOpXZSMrZVGr" AND `users`.`deleted_at` IS NULL AND `users`.`id` = 5 ORDER BY `users`.`id` LIMIT 1
+
+2025/08/23 23:38:23 [32m/Users/leven/space/lginxai/new-api/model/user.go:334
+[0m[33m[0.099ms] [34;1m[rows:1][0m SELECT * FROM `users` WHERE `users`.`id` = 5 AND `users`.`deleted_at` IS NULL AND `users`.`id` = 5 ORDER BY `users`.`id` LIMIT 1
+
+2025/08/23 23:38:23 [32m/Users/leven/space/lginxai/new-api/model/user.go:335
+[0m[33m[2.952ms] [34;1m[rows:1][0m UPDATE `users` SET `id`=5,`username`="user_1133",`display_name`="李四二",`role`=1,`status`=1,`access_token`="BcE7eZPHEdQP0+ouzOpXZSMrZVGr",`group`="default",`aff_code`="EBlv",`school`="清华大学",`college`="机电学院",`phone`="17629721133" WHERE `users`.`deleted_at` IS NULL AND `id` = 5
+[SYS] 2025/08/23 - 23:38:23 | Redis HSET: key=user:5, obj=&{Id:5 Group:default Email: Quota:0 Status:1 Username:user_1133 Setting:}, expiration=1m0s 
+[GIN] 2025/08/23 - 23:38:23 | 20250823233823834573000L680af6Z | 200 |    5.811625ms |             ::1 |    POST /api/user/login?turnstile=
+
+2025/08/23 23:38:24 [32m/Users/leven/space/lginxai/new-api/model/user.go:229
+[0m[33m[0.375ms] [34;1m[rows:1][0m SELECT `users`.`id`,`users`.`username`,`users`.`display_name`,`users`.`role`,`users`.`status`,`users`.`email`,`users`.`github_id`,`users`.`oidc_id`,`users`.`wechat_id`,`users`.`telegram_id`,`users`.`access_token`,`users`.`quota`,`users`.`used_quota`,`users`.`request_count`,`users`.`group`,`users`.`aff_code`,`users`.`aff_count`,`users`.`aff_quota`,`users`.`aff_history`,`users`.`inviter_id`,`users`.`deleted_at`,`users`.`linux_do_id`,`users`.`setting`,`users`.`remark`,`users`.`stripe_customer`,`users`.`school`,`users`.`college`,`users`.`phone` FROM `users` WHERE id = 5 AND `users`.`deleted_at` IS NULL AND `users`.`id` = 5 ORDER BY `users`.`id` LIMIT 1
+[GIN] 2025/08/23 - 23:38:24 | 2025082323382458953000JRtJmK8x | 200 |    1.209708ms |             ::1 |     GET /api/user/self
+
+2025/08/23 23:38:24 [32m/Users/leven/space/lginxai/new-api/model/usedata.go:119
+[0m[33m[0.160ms] [34;1m[rows:0][0m SELECT * FROM `quota_data` WHERE user_id = 5 and created_at >= 1755877104 and created_at <= 1755967104
+[GIN] 2025/08/23 - 23:38:24 | 202508232338241110860005A3I3wCD | 200 |     608.666µs |             ::1 |     GET /api/data/self?start_timestamp=1755877104&end_timestamp=1755967104&default_time=hour
+[GIN] 2025/08/23 - 23:38:24 | 20250823233824173780000xYbJoMoi | 200 |     389.584µs |             ::1 |     GET /api/uptime/status
+[SYS] 2025/08/23 - 23:38:36 | 任务进度轮询开始 
+
+2025/08/23 23:38:36 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.317ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:38:36 | 任务进度轮询完成 
+
+2025/08/23 23:38:36 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.824ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[GIN] 2025/08/23 - 23:38:42 | 20250823233842382621000HHC7fRk5 | 200 |    4.245333ms |             ::1 |     GET /api/status
+
+2025/08/23 23:38:42 [32m/Users/leven/space/lginxai/new-api/model/user.go:229
+[0m[33m[0.341ms] [34;1m[rows:1][0m SELECT `users`.`id`,`users`.`username`,`users`.`display_name`,`users`.`role`,`users`.`status`,`users`.`email`,`users`.`github_id`,`users`.`oidc_id`,`users`.`wechat_id`,`users`.`telegram_id`,`users`.`access_token`,`users`.`quota`,`users`.`used_quota`,`users`.`request_count`,`users`.`group`,`users`.`aff_code`,`users`.`aff_count`,`users`.`aff_quota`,`users`.`aff_history`,`users`.`inviter_id`,`users`.`deleted_at`,`users`.`linux_do_id`,`users`.`setting`,`users`.`remark`,`users`.`stripe_customer`,`users`.`school`,`users`.`college`,`users`.`phone` FROM `users` WHERE id = 5 AND `users`.`deleted_at` IS NULL AND `users`.`id` = 5 ORDER BY `users`.`id` LIMIT 1
+[GIN] 2025/08/23 - 23:38:42 | 202508232338425777660009iDgHe9n | 200 |     1.01925ms |             ::1 |     GET /api/user/self
+
+2025/08/23 23:38:42 [32m/Users/leven/space/lginxai/new-api/model/usedata.go:119
+[0m[33m[0.160ms] [34;1m[rows:0][0m SELECT * FROM `quota_data` WHERE user_id = 5 and created_at >= 1755877122 and created_at <= 1755967122
+[GIN] 2025/08/23 - 23:38:42 | 20250823233842620378000YLedXPuO | 200 |    5.295083ms |             ::1 |     GET /api/data/self?start_timestamp=1755877122&end_timestamp=1755967122&default_time=hour
+[GIN] 2025/08/23 - 23:38:42 | 202508232338427190970000gT4p5iZ | 200 |    3.586291ms |             ::1 |     GET /api/uptime/status
+[SYS] 2025/08/23 - 23:38:49 | Redis HGETALL: key=user:5 
+
+2025/08/23 23:38:49 [32m/Users/leven/space/lginxai/new-api/model/ability.go:43
+[0m[33m[0.290ms] [34;1m[rows:0][0m SELECT DISTINCT model FROM `abilities` WHERE `group` = "default" and enabled = true
+
+2025/08/23 23:38:49 [32m/Users/leven/space/lginxai/new-api/model/ability.go:43
+[0m[33m[0.063ms] [34;1m[rows:0][0m SELECT DISTINCT model FROM `abilities` WHERE `group` = "vip" and enabled = true
+[GIN] 2025/08/23 - 23:38:49 | 20250823233849246562000EAaeZKMd | 200 |     8.63125ms |             ::1 |     GET /api/user/models
+[SYS] 2025/08/23 - 23:38:49 | Redis HGETALL: key=user:5 
+[GIN] 2025/08/23 - 23:38:49 | 20250823233849246631000LMmoZn2p | 200 |    9.428834ms |             ::1 |     GET /api/user/self/groups
+[SYS] 2025/08/23 - 23:38:51 | 任务进度轮询开始 
+
+2025/08/23 23:38:51 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.396ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:38:51 | 任务进度轮询完成 
+
+2025/08/23 23:38:51 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.565ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+[SYS] 2025/08/23 - 23:39:06 | 任务进度轮询开始 
+
+2025/08/23 23:39:06 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.418ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:39:06 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.262ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:39:06 | 任务进度轮询完成 
+[SYS] 2025/08/23 - 23:39:21 | syncing options from database 
+
+2025/08/23 23:39:21 [32m/Users/leven/space/lginxai/new-api/model/option.go:22
+[0m[33m[0.321ms] [34;1m[rows:2][0m SELECT * FROM `options`
+[SYS] 2025/08/23 - 23:39:21 | syncing channels from database 
+
+2025/08/23 23:39:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:27
+[0m[33m[0.255ms] [34;1m[rows:0][0m SELECT * FROM `channels`
+
+2025/08/23 23:39:21 [32m/Users/leven/space/lginxai/new-api/model/channel_cache.go:32
+[0m[33m[0.069ms] [34;1m[rows:0][0m SELECT * FROM `abilities`
+[SYS] 2025/08/23 - 23:39:21 | channels synced from database 
+[SYS] 2025/08/23 - 23:39:21 | 任务进度轮询开始 
+
+2025/08/23 23:39:21 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[1.911ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
+
+2025/08/23 23:39:21 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[1.800ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:39:21 | 任务进度轮询完成 
+[SYS] 2025/08/23 - 23:39:36 | 任务进度轮询开始 
+
+2025/08/23 23:39:36 [32m/Users/leven/space/lginxai/new-api/model/task.go:177
+[0m[33m[0.314ms] [34;1m[rows:0][0m SELECT * FROM `tasks` WHERE progress != "100%" ORDER BY id LIMIT 500
+[SYS] 2025/08/23 - 23:39:36 | 任务进度轮询完成 
+
+2025/08/23 23:39:36 [32m/Users/leven/space/lginxai/new-api/model/midjourney.go:97
+[0m[33m[0.431ms] [34;1m[rows:0][0m SELECT * FROM `midjourneys` WHERE progress != "100%"
