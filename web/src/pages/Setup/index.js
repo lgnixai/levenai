@@ -16,6 +16,8 @@ import {
   IconInfoCircle,
   IconUser,
   IconLock,
+  IconPhone,
+  IconKey,
   IconSetting,
   IconCheckCircleStroked,
 } from '@douyinfe/semi-icons';
@@ -24,6 +26,7 @@ import { Shield, Rocket, FlaskConical, Database, Layers } from 'lucide-react';
 const Setup = () => {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
+  const [verificationCodeLoading, setVerificationCodeLoading] = useState(false);
   const [selfUseModeInfoVisible, setUsageModeInfoVisible] = useState(false);
   const [setupStatus, setSetupStatus] = useState({
     status: false,
@@ -35,8 +38,8 @@ const Setup = () => {
 
   const [formData, setFormData] = useState({
     username: '',
-    password: '',
-    confirmPassword: '',
+    phone: '',
+    phone_verification_code: '',
     usageMode: 'external',
   });
 
@@ -68,6 +71,30 @@ const Setup = () => {
     setFormData({ ...formData, usageMode: val });
   };
 
+  const sendVerificationCode = async () => {
+    const phone = formData.phone;
+    if (!phone || !phone.trim()) {
+      showError(t('请先输入手机号'));
+      return;
+    }
+
+    setVerificationCodeLoading(true);
+    try {
+      const res = await API.get(`/api/phone_verification?phone=${phone}&purpose=register`);
+      const { success, message } = res.data;
+      if (success) {
+        showNotice(t('验证码已发送，请查收'));
+      } else {
+        showError(message || t('发送验证码失败'));
+      }
+    } catch (error) {
+      console.error('Failed to send verification code:', error);
+      showError(t('发送验证码失败'));
+    } finally {
+      setVerificationCodeLoading(false);
+    }
+  };
+
   const onSubmit = () => {
     if (!formRef.current) {
       console.error('Form reference is null');
@@ -78,20 +105,20 @@ const Setup = () => {
     const values = formRef.current.getValues();
     console.log('Form values:', values);
 
-    // For root_init=false, validate admin username and password
+    // For root_init=false, validate admin username and phone
     if (!setupStatus.root_init) {
       if (!values.username || !values.username.trim()) {
         showError(t('请输入管理员用户名'));
         return;
       }
 
-      if (!values.password || values.password.length < 8) {
-        showError(t('密码长度至少为8个字符'));
+      if (!values.phone || !values.phone.trim()) {
+        showError(t('请输入管理员手机号'));
         return;
       }
 
-      if (values.password !== values.confirmPassword) {
-        showError(t('两次输入的密码不一致'));
+      if (!values.phone_verification_code || !values.phone_verification_code.trim()) {
+        showError(t('请输入手机验证码'));
         return;
       }
     }
@@ -301,7 +328,7 @@ const Setup = () => {
                       </div>
                       <div className="relative">
                         <Text style={{ color: '#ffffff' }} className="text-lg font-medium">{t('管理员账号')}</Text>
-                        <div style={{ color: '#ffffff' }} className="text-sm opacity-80">{t('设置系统管理员的登录信息')}</div>
+                        <div style={{ color: '#ffffff' }} className="text-sm opacity-80">{t('设置系统管理员的手机号登录信息')}</div>
                       </div>
                     </div>
 
@@ -340,35 +367,40 @@ const Setup = () => {
                           }
                         />
                         <Form.Input
-                          field='password'
-                          label={t('密码')}
-                          placeholder={t('请输入管理员密码')}
-                          type='password'
-                          prefix={<IconLock />}
+                          field='phone'
+                          label={t('手机号')}
+                          placeholder={t('请输入管理员手机号')}
+                          prefix={<IconPhone />}
                           showClear
                           size='large'
                           className="mb-4 !rounded-lg"
                           noLabel={false}
-                          mode="password"
                           validateStatus="default"
                           onChange={(value) =>
-                            setFormData({ ...formData, password: value })
+                            setFormData({ ...formData, phone: value })
                           }
                         />
                         <Form.Input
-                          field='confirmPassword'
-                          label={t('确认密码')}
-                          placeholder={t('请确认管理员密码')}
-                          type='password'
-                          prefix={<IconLock />}
+                          field='phone_verification_code'
+                          label={t('验证码')}
+                          placeholder={t('请输入手机验证码')}
+                          prefix={<IconKey />}
+                          suffix={
+                            <Button
+                              onClick={sendVerificationCode}
+                              loading={verificationCodeLoading}
+                              size="small"
+                            >
+                              {t('获取验证码')}
+                            </Button>
+                          }
                           showClear
                           size='large'
                           className="!rounded-lg"
                           noLabel={false}
-                          mode="password"
                           validateStatus="default"
                           onChange={(value) =>
-                            setFormData({ ...formData, confirmPassword: value })
+                            setFormData({ ...formData, phone_verification_code: value })
                           }
                         />
                       </>

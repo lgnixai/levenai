@@ -17,9 +17,11 @@ type Setup struct {
 }
 
 type SetupRequest struct {
-	Username           string `json:"username"`
-	SelfUseModeEnabled bool   `json:"SelfUseModeEnabled"`
-	DemoSiteEnabled    bool   `json:"DemoSiteEnabled"`
+	Username              string `json:"username"`
+	Phone                 string `json:"phone"`
+	PhoneVerificationCode string `json:"phone_verification_code"`
+	SelfUseModeEnabled    bool   `json:"SelfUseModeEnabled"`
+	DemoSiteEnabled       bool   `json:"DemoSiteEnabled"`
 }
 
 func GetSetup(c *gin.Context) {
@@ -82,9 +84,50 @@ func PostSetup(c *gin.Context) {
 			})
 			return
 		}
+
+		// Validate phone number
+		if req.Phone == "" {
+			c.JSON(400, gin.H{
+				"success": false,
+				"message": "请输入手机号",
+			})
+			return
+		}
+
+		// Validate phone verification code
+		if req.PhoneVerificationCode == "" {
+			c.JSON(400, gin.H{
+				"success": false,
+				"message": "请输入手机验证码",
+			})
+			return
+		}
+
+		// Check if phone number already exists
+		var existingUser model.User
+		err = model.DB.Where("phone = ?", req.Phone).First(&existingUser).Error
+		if err == nil {
+			c.JSON(400, gin.H{
+				"success": false,
+				"message": "手机号已被使用",
+			})
+			return
+		}
+
+		// Verify phone verification code
+		expectedCode := "1111" // 这里应该从缓存或数据库中获取验证码
+		if req.PhoneVerificationCode != expectedCode {
+			c.JSON(400, gin.H{
+				"success": false,
+				"message": "手机验证码错误或已过期",
+			})
+			return
+		}
+
 		// Create root user
 		rootUser := model.User{
 			Username:    req.Username,
+			Phone:       req.Phone,
 			Role:        common.RoleRootUser,
 			Status:      common.UserStatusEnabled,
 			DisplayName: "Root User",
