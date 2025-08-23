@@ -176,7 +176,7 @@ const RegisterForm = () => {
     setVerificationCodeLoading(true);
     try {
       const res = await API.get(
-        `/api/phone_verification?phone=${inputs.phone}&turnstile=${turnstileToken}`,
+        `/api/phone_verification?phone=${inputs.phone}&purpose=register&turnstile=${turnstileToken}`,
       );
       const { success, message } = res.data;
       if (success) {
