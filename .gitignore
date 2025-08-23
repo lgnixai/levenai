@@ -7,7 +7,6 @@ build
 *.db-journal
 logs
 
-
 one-api
 .DS_Store
-tiktoken_cache
+tiktoken_cachetmp/
