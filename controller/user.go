@@ -20,18 +20,11 @@ import (
 )
 
 type LoginRequest struct {
-	Phone    string `json:"phone"`
-	Password string `json:"password"`
+	Phone                 string `json:"phone"`
+	PhoneVerificationCode string `json:"phone_verification_code"`
 }
 
 func Login(c *gin.Context) {
-	if !common.PasswordLoginEnabled {
-		c.JSON(http.StatusOK, gin.H{
-			"message": "管理员关闭了密码登录",
-			"success": false,
-		})
-		return
-	}
 	var loginRequest LoginRequest
 	err := json.NewDecoder(c.Request.Body).Decode(&loginRequest)
 	if err != nil {
@@ -42,17 +35,17 @@ func Login(c *gin.Context) {
 		return
 	}
 	phone := loginRequest.Phone
-	password := loginRequest.Password
-	if phone == "" || password == "" {
+	verificationCode := loginRequest.PhoneVerificationCode
+	if phone == "" || verificationCode == "" {
 		c.JSON(http.StatusOK, gin.H{
-			"message": "无效的参数",
+			"message": "请输入手机号和验证码",
 			"success": false,
 		})
 		return
 	}
 	user := model.User{
-		Phone:    phone,
-		Password: password,
+		Phone:                 phone,
+		PhoneVerificationCode: verificationCode,
 	}
 	err = user.ValidateAndFill()
 	if err != nil {
@@ -157,13 +150,6 @@ func Register(c *gin.Context) {
 		})
 		return
 	}
-	if !common.PasswordRegisterEnabled {
-		c.JSON(http.StatusOK, gin.H{
-			"message": "管理员关闭了通过密码进行注册，请使用第三方账户验证的形式进行注册",
-			"success": false,
-		})
-		return
-	}
 	var user model.User
 	err := json.NewDecoder(c.Request.Body).Decode(&user)
 	if err != nil {
@@ -236,7 +222,6 @@ func Register(c *gin.Context) {
 
 	cleanUser := model.User{
 		Username:    username,
-		Password:    user.Password,
 		DisplayName: user.DisplayName,
 		InviterId:   inviterId,
 		School:      user.School,
@@ -514,9 +499,6 @@ func UpdateUser(c *gin.Context) {
 		})
 		return
 	}
-	if updatedUser.Password == "" {
-		updatedUser.Password = "$I_LOVE_U" // make Validator happy :)
-	}
 	if err := common.Validate.Struct(&updatedUser); err != nil {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
@@ -544,11 +526,7 @@ func UpdateUser(c *gin.Context) {
 		})
 		return
 	}
-	if updatedUser.Password == "$I_LOVE_U" {
-		updatedUser.Password = "" // rollback to what it should be
-	}
-	updatePassword := updatedUser.Password != ""
-	if err := updatedUser.Edit(updatePassword); err != nil {
+	if err := updatedUser.Edit(false); err != nil {
 		common.ApiError(c, err)
 		return
 	}
@@ -572,9 +550,6 @@ func UpdateSelf(c *gin.Context) {
 		})
 		return
 	}
-	if user.Password == "" {
-		user.Password = "$I_LOVE_U" // make Validator happy :)
-	}
 	if err := common.Validate.Struct(&user); err != nil {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
@@ -586,22 +561,12 @@ func UpdateSelf(c *gin.Context) {
 	cleanUser := model.User{
 		Id:          c.GetInt("id"),
 		Username:    user.Username,
-		Password:    user.Password,
 		DisplayName: user.DisplayName,
 		School:      user.School,
 		College:     user.College,
 		Phone:       user.Phone,
 	}
-	if user.Password == "$I_LOVE_U" {
-		user.Password = "" // rollback to what it should be
-		cleanUser.Password = ""
-	}
-	updatePassword, err := checkUpdatePassword(user.OriginalPassword, user.Password, cleanUser.Id)
-	if err != nil {
-		common.ApiError(c, err)
-		return
-	}
-	if err := cleanUser.Update(updatePassword); err != nil {
+	if err := cleanUser.Update(false); err != nil {
 		common.ApiError(c, err)
 		return
 	}
@@ -610,23 +575,6 @@ func UpdateSelf(c *gin.Context) {
 		"success": true,
 		"message": "",
 	})
-	return
-}
-
-func checkUpdatePassword(originalPassword string, newPassword string, userId int) (updatePassword bool, err error) {
-	var currentUser *model.User
-	currentUser, err = model.GetUserById(userId, true)
-	if err != nil {
-		return
-	}
-	if !common.ValidatePasswordAndHash(originalPassword, currentUser.Password) {
-		err = fmt.Errorf("原密码错误")
-		return
-	}
-	if newPassword == "" {
-		return
-	}
-	updatePassword = true
 	return
 }
 
@@ -687,7 +635,7 @@ func CreateUser(c *gin.Context) {
 	var user model.User
 	err := json.NewDecoder(c.Request.Body).Decode(&user)
 	user.Username = strings.TrimSpace(user.Username)
-	if err != nil || user.Username == "" || user.Password == "" {
+	if err != nil || user.Username == "" {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
 			"message": "无效的参数",
@@ -715,7 +663,6 @@ func CreateUser(c *gin.Context) {
 	// Even for admin users, we cannot fully trust them!
 	cleanUser := model.User{
 		Username:    user.Username,
-		Password:    user.Password,
 		DisplayName: user.DisplayName,
 	}
 	if err := cleanUser.Insert(0); err != nil {

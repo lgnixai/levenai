@@ -1,12 +1,13 @@
 package controller
 
 import (
-	"github.com/gin-gonic/gin"
 	"one-api/common"
 	"one-api/constant"
 	"one-api/model"
 	"one-api/setting/operation_setting"
 	"time"
+
+	"github.com/gin-gonic/gin"
 )
 
 type Setup struct {
@@ -17,8 +18,6 @@ type Setup struct {
 
 type SetupRequest struct {
 	Username           string `json:"username"`
-	Password           string `json:"password"`
-	ConfirmPassword    string `json:"confirmPassword"`
 	SelfUseModeEnabled bool   `json:"SelfUseModeEnabled"`
 	DemoSiteEnabled    bool   `json:"DemoSiteEnabled"`
 }
@@ -83,35 +82,9 @@ func PostSetup(c *gin.Context) {
 			})
 			return
 		}
-		// Validate password
-		if req.Password != req.ConfirmPassword {
-			c.JSON(400, gin.H{
-				"success": false,
-				"message": "两次输入的密码不一致",
-			})
-			return
-		}
-
-		if len(req.Password) < 8 {
-			c.JSON(400, gin.H{
-				"success": false,
-				"message": "密码长度至少为8个字符",
-			})
-			return
-		}
-
 		// Create root user
-		hashedPassword, err := common.Password2Hash(req.Password)
-		if err != nil {
-			c.JSON(500, gin.H{
-				"success": false,
-				"message": "系统错误: " + err.Error(),
-			})
-			return
-		}
 		rootUser := model.User{
 			Username:    req.Username,
-			Password:    hashedPassword,
 			Role:        common.RoleRootUser,
 			Status:      common.UserStatusEnabled,
 			DisplayName: "Root User",

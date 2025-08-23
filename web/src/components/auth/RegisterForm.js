@@ -39,15 +39,13 @@ const RegisterForm = () => {
   const { t } = useTranslation();
   const [inputs, setInputs] = useState({
     phone: '',
-    password: '',
-    password2: '',
     display_name: '',
     school: '',
     college: '',
     phone_verification_code: '',
     wechat_verification_code: '',
   });
-  const { phone, password, password2, display_name, school, college } = inputs;
+  const { phone, display_name, school, college } = inputs;
   const [userState, userDispatch] = useContext(UserContext);
   const [turnstileEnabled, setTurnstileEnabled] = useState(false);
   const [turnstileSiteKey, setTurnstileSiteKey] = useState('');
@@ -124,14 +122,6 @@ const RegisterForm = () => {
   }
 
   async function handleSubmit(e) {
-    if (password.length < 8) {
-      showInfo('密码长度不得小于 8 位！');
-      return;
-    }
-    if (password !== password2) {
-      showInfo('两次输入的密码不一致');
-      return;
-    }
     if (!phone || phone.length !== 11) {
       showInfo('请输入正确的11位手机号！');
       return;
@@ -140,7 +130,7 @@ const RegisterForm = () => {
       showInfo('请输入手机验证码！');
       return;
     }
-    if (phone && password) {
+    if (phone) {
       if (turnstileEnabled && turnstileToken === '') {
         showInfo('请稍后几秒重试，Turnstile 正在检查用户环境！');
         return;
@@ -460,27 +450,7 @@ const RegisterForm = () => {
                   prefix={<IconUser />}
                 />
 
-                <Form.Input
-                  field="password"
-                  label={t('密码')}
-                  placeholder={t('输入密码，最短 8 位，最长 20 位')}
-                  name="password"
-                  mode="password"
-                  size="large"
-                  onChange={(value) => handleChange('password', value)}
-                  prefix={<IconLock />}
-                />
 
-                <Form.Input
-                  field="password2"
-                  label={t('确认密码')}
-                  placeholder={t('确认密码')}
-                  name="password2"
-                  mode="password"
-                  size="large"
-                  onChange={(value) => handleChange('password2', value)}
-                  prefix={<IconLock />}
-                />
 
                 <div className="space-y-2 pt-2">
                   <Button

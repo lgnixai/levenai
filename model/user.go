@@ -18,8 +18,6 @@ import (
 type User struct {
 	Id                    int            `json:"id"`
 	Username              string         `json:"username" gorm:"unique;index" validate:"max=12"`
-	Password              string         `json:"password" gorm:"not null;" validate:"min=8,max=20"`
-	OriginalPassword      string         `json:"original_password" gorm:"-:all"` // this field is only for Password change verification, don't save it to database!
 	DisplayName           string         `json:"display_name" gorm:"index" validate:"max=20"`
 	Role                  int            `json:"role" gorm:"type:int;default:1"`   // admin, common
 	Status                int            `json:"status" gorm:"type:int;default:1"` // enabled, disabled
@@ -307,13 +305,6 @@ func (user *User) TransferAffQuotaToQuota(quota int) error {
 }
 
 func (user *User) Insert(inviterId int) error {
-	var err error
-	if user.Password != "" {
-		user.Password, err = common.Password2Hash(user.Password)
-		if err != nil {
-			return err
-		}
-	}
 	user.Quota = common.QuotaForNewUser
 	//user.SetAccessToken(common.GetUUID())
 	user.AffCode = common.GetRandomString(4)
@@ -339,16 +330,9 @@ func (user *User) Insert(inviterId int) error {
 }
 
 func (user *User) Update(updatePassword bool) error {
-	var err error
-	if updatePassword {
-		user.Password, err = common.Password2Hash(user.Password)
-		if err != nil {
-			return err
-		}
-	}
 	newUser := *user
 	DB.First(&user, user.Id)
-	if err = DB.Model(user).Updates(newUser).Error; err != nil {
+	if err := DB.Model(user).Updates(newUser).Error; err != nil {
 		return err
 	}
 
@@ -357,14 +341,6 @@ func (user *User) Update(updatePassword bool) error {
 }
 
 func (user *User) Edit(updatePassword bool) error {
-	var err error
-	if updatePassword {
-		user.Password, err = common.Password2Hash(user.Password)
-		if err != nil {
-			return err
-		}
-	}
-
 	newUser := *user
 	updates := map[string]interface{}{
 		"username":     newUser.Username,
@@ -376,12 +352,9 @@ func (user *User) Edit(updatePassword bool) error {
 		"college":      newUser.College,
 		"phone":        newUser.Phone,
 	}
-	if updatePassword {
-		updates["password"] = newUser.Password
-	}
 
 	DB.First(&user, user.Id)
-	if err = DB.Model(user).Updates(updates).Error; err != nil {
+	if err := DB.Model(user).Updates(updates).Error; err != nil {
 		return err
 	}
 
@@ -409,21 +382,27 @@ func (user *User) HardDelete() error {
 	return err
 }
 
-// ValidateAndFill check password & user status
+// ValidateAndFill check phone verification code & user status
 func (user *User) ValidateAndFill() (err error) {
 	// When querying with struct, GORM will only query with non-zero fields,
 	// that means if your field's value is 0, '', false or other zero values,
 	// it won't be used to build query conditions
-	password := user.Password
 	phone := strings.TrimSpace(user.Phone)
-	if phone == "" || password == "" {
-		return errors.New("手机号或密码为空")
+	verificationCode := strings.TrimSpace(user.PhoneVerificationCode)
+	if phone == "" || verificationCode == "" {
+		return errors.New("手机号或验证码为空")
 	}
 	// find by phone
 	DB.Where("phone = ?", phone).First(user)
-	okay := common.ValidatePasswordAndHash(password, user.Password)
-	if !okay || user.Status != common.UserStatusEnabled {
-		return errors.New("手机号或密码错误，或用户已被封禁")
+	if user.Id == 0 {
+		return errors.New("手机号不存在")
+	}
+	// 验证手机验证码
+	if !common.VerifyCodeWithKey(phone, verificationCode, common.PhoneVerificationPurpose) {
+		return errors.New("验证码错误或已过期")
+	}
+	if user.Status != common.UserStatusEnabled {
+		return errors.New("用户已被封禁")
 	}
 	return nil
 }

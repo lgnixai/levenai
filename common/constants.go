@@ -39,8 +39,7 @@ var OptionMapRWMutex sync.RWMutex
 var ItemsPerPage = 10
 var MaxRecentItems = 100
 
-var PasswordLoginEnabled = true
-var PasswordRegisterEnabled = true
+var PhoneVerificationEnabled = true
 var EmailVerificationEnabled = false
 var GitHubOAuthEnabled = false
 var LinuxDOOAuthEnabled = false

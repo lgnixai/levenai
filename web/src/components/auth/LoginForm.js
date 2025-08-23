@@ -38,10 +38,10 @@ const LoginForm = () => {
   const { t } = useTranslation();
   const [inputs, setInputs] = useState({
     phone: '',
-    password: '',
+    phone_verification_code: '',
     wechat_verification_code: '',
   });
-  const { phone, password } = inputs;
+  const { phone, phone_verification_code } = inputs;
   const [searchParams, setSearchParams] = useSearchParams();
   const [submitted, setSubmitted] = useState(false);
   const [userState, userDispatch] = useContext(UserContext);
@@ -56,7 +56,7 @@ const LoginForm = () => {
   const [linuxdoLoading, setLinuxdoLoading] = useState(false);
   const [phoneLoginLoading, setPhoneLoginLoading] = useState(false);
   const [loginLoading, setLoginLoading] = useState(false);
-  const [resetPasswordLoading, setResetPasswordLoading] = useState(false);
+  const [verificationCodeLoading, setVerificationCodeLoading] = useState(false);
   const [otherLoginOptionsLoading, setOtherLoginOptionsLoading] = useState(false);
   const [wechatCodeSubmitLoading, setWechatCodeSubmitLoading] = useState(false);
 
@@ -133,12 +133,12 @@ const LoginForm = () => {
     setSubmitted(true);
     setLoginLoading(true);
     try {
-      if (phone && password) {
+      if (phone && phone_verification_code) {
         const res = await API.post(
           `/api/user/login?turnstile=${turnstileToken}`,
           {
             phone,
-            password,
+            phone_verification_code,
           },
         );
         const { success, message, data } = res.data;
@@ -147,19 +147,12 @@ const LoginForm = () => {
           setUserData(data);
           updateAPI();
           showSuccess('登录成功！');
-          if (phone === '13800138000' && password === '123456') {
-            Modal.error({
-              title: '您正在使用默认密码！',
-              content: '请立刻修改默认密码！',
-              centered: true,
-            });
-          }
           navigate('/console');
         } else {
           showError(message);
         }
       } else {
-        showError('请输入手机号和密码！');
+        showError('请输入手机号和验证码！');
       }
     } catch (error) {
       showError('登录失败，请重试');
@@ -246,10 +239,35 @@ const LoginForm = () => {
     setOtherLoginOptionsLoading(false);
   };
 
-  const handleResetPasswordClick = () => {
-    setResetPasswordLoading(true);
-    navigate('/reset');
-    setResetPasswordLoading(false);
+  const sendVerificationCode = async () => {
+    if (inputs.phone === '') {
+      showInfo('请先输入手机号！');
+      return;
+    }
+    if (inputs.phone.length !== 11) {
+      showInfo('请输入正确的11位手机号！');
+      return;
+    }
+    if (turnstileEnabled && turnstileToken === '') {
+      showInfo('请稍后几秒重试，Turnstile 正在检查用户环境！');
+      return;
+    }
+    setVerificationCodeLoading(true);
+    try {
+      const res = await API.get(
+        `/api/phone_verification?phone=${inputs.phone}&turnstile=${turnstileToken}`,
+      );
+      const { success, message } = res.data;
+      if (success) {
+        showSuccess('验证码发送成功，请检查你的手机！');
+      } else {
+        showError(message);
+      }
+    } catch (error) {
+      showError('发送验证码失败，请重试');
+    } finally {
+      setVerificationCodeLoading(false);
+    }
   };
 
   const renderOAuthOptions = () => {
@@ -396,14 +414,22 @@ const LoginForm = () => {
                 />
 
                 <Form.Input
-                  field="password"
-                  label={t('密码')}
-                  placeholder={t('请输入您的密码')}
-                  name="password"
-                  mode="password"
+                  field="phone_verification_code"
+                  label={t('验证码')}
+                  placeholder={t('请输入验证码')}
+                  name="phone_verification_code"
                   size="large"
-                  onChange={(value) => handleChange('password', value)}
-                  prefix={<IconLock />}
+                  onChange={(value) => handleChange('phone_verification_code', value)}
+                  prefix={<IconKey />}
+                  suffix={
+                    <Button
+                      onClick={sendVerificationCode}
+                      loading={verificationCodeLoading}
+                      size="small"
+                    >
+                      {t('获取验证码')}
+                    </Button>
+                  }
                 />
 
                 <div className="space-y-2 pt-2">
@@ -419,16 +445,7 @@ const LoginForm = () => {
                     {t('继续')}
                   </Button>
 
-                  <Button
-                    theme="borderless"
-                    type='tertiary'
-                    className="w-full !rounded-full"
-                    size="large"
-                    onClick={handleResetPasswordClick}
-                    loading={resetPasswordLoading}
-                  >
-                    {t('忘记密码？')}
-                  </Button>
+
                 </div>
               </Form>
 
