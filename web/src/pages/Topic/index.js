@@ -27,7 +27,7 @@ import {
 } from '../../helpers';
 
 // Components
-import ChatArea from '../../components/playground/ChatArea.js';
+import TopicChatArea from '../../components/topic/TopicChatArea.js';
 import FloatingButtons from '../../components/playground/FloatingButtons.js';
 
 const { Sider, Content } = Layout;
@@ -444,7 +444,7 @@ const Topic = () => {
         {/* 右侧聊天区域 */}
         <Content style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 64px)' }}>
           {selectedSession ? (
-            <ChatArea
+            <TopicChatArea
               chatRef={chatRef}
               message={messages}
               inputs={inputs}
@@ -458,8 +458,6 @@ const Topic = () => {
               onStopGenerator={onStopGenerator}
               onClearMessages={onClearMessages}
               onToggleDebugPanel={() => {}}
-              renderCustomChatContent={() => null}
-              renderChatBoxAction={() => null}
             />
           ) : (
             <div style={{ 

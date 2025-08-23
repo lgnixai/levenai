@@ -69,3 +69,4 @@ type SendMessageResponse struct {
 	Session          ChatSessionResponse `json:"session"`           // 更新后的会话信息
 }
 
+

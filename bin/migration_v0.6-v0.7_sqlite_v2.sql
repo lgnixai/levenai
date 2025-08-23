@@ -376,3 +376,4 @@ SELECT
     ROUND(SUM(cost), 6) as total_cost
 FROM chat_messages;
 
+
