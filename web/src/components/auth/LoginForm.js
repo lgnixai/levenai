@@ -255,7 +255,7 @@ const LoginForm = () => {
     setVerificationCodeLoading(true);
     try {
       const res = await API.get(
-        `/api/phone_verification?phone=${inputs.phone}&turnstile=${turnstileToken}`,
+        `/api/phone_verification?phone=${inputs.phone}&purpose=login&turnstile=${turnstileToken}`,
       );
       const { success, message } = res.data;
       if (success) {
