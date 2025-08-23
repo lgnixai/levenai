@@ -296,6 +296,8 @@ func ResetPassword(c *gin.Context) {
 
 func SendPhoneVerification(c *gin.Context) {
 	phone := c.Query("phone")
+	purpose := c.Query("purpose") // 添加用途参数：register 或 login
+	
 	if err := common.Validate.Var(phone, "required,len=11"); err != nil {
 		c.JSON(http.StatusOK, gin.H{
 			"success": false,
@@ -304,13 +306,27 @@ func SendPhoneVerification(c *gin.Context) {
 		return
 	}
 
-	// 检查手机号是否已被占用（注册时）
-	if model.IsPhoneAlreadyTaken(phone) {
-		c.JSON(http.StatusOK, gin.H{
-			"success": false,
-			"message": "手机号已被占用",
-		})
-		return
+	isPhoneTaken := model.IsPhoneAlreadyTaken(phone)
+	
+	// 根据用途检查手机号状态
+	if purpose == "login" {
+		// 登录时，手机号必须已存在
+		if !isPhoneTaken {
+			c.JSON(http.StatusOK, gin.H{
+				"success": false,
+				"message": "手机号未注册",
+			})
+			return
+		}
+	} else {
+		// 注册时（默认情况），手机号不能已存在
+		if isPhoneTaken {
+			c.JSON(http.StatusOK, gin.H{
+				"success": false,
+				"message": "手机号已被占用",
+			})
+			return
+		}
 	}
 
 	code := "1111" //common.GenerateVerificationCode(6)
